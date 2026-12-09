@@ -31,28 +31,51 @@ rel="stylesheet">
             --kech-muted: #646e68;
             --wa-green: #25D366;
             --wa-green-dark: #1ebe5d;
-            --header-height: 70px;
+            --header-height: 64px;
             --footer-height: 58px;
         }
 
         * { box-sizing: border-box; }
 
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--kech-sand);
             color: var(--kech-dark);
-            padding-top: calc(var(--header-height) + 16px);
+            padding-top: calc(var(--header-height) + 14px);
             padding-bottom: calc(var(--footer-height) + 28px);
             min-height: 100vh;
-            overflow-x: hidden;
+            min-height: 100dvh;
             background-image: radial-gradient(#e6dfd5 1px, transparent 1px);
             background-size: 20px 20px;
+            position: relative;
+            z-index: 1;
         }
 
-        button, a, input, select {
+        /* Eviter tout blocage de clic ou de scroll sur mobile apres fermeture d'une modale */
+        body.swal2-shown {
+            overflow-y: auto !important;
+        }
+
+        .swal2-container {
+            z-index: 2000 !important;
+        }
+
+        .swal2-container:not(.swal2-backdrop-show) {
+            pointer-events: none !important;
+            background: transparent !important;
+        }
+
+        button, a, input, select, .btn, .zone-tile-btn, .mode-btn, .dir-pill-btn, .status-filter-pill {
             touch-action: manipulation;
+            cursor: pointer;
         }
 
+        /* Header en 1 seule ligne, icones sur mobile */
         .app-header {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -64,43 +87,112 @@ rel="stylesheet">
             border-bottom: 2px solid rgba(255, 255, 255, 0.14);
         }
 
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 8px;
+            width: 100%;
+            height: 100%;
+        }
+
         .brand-logo {
-            display: flex; align-items: center; gap: 10px;
-            text-decoration: none; color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #fff;
+            min-width: 0;
+            flex-shrink: 1;
         }
 
         .brand-icon {
-            width: 42px; height: 42px; border-radius: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
             background: rgba(255, 255, 255, 0.18);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
             border: 1px solid rgba(255, 255, 255, 0.25);
+            flex-shrink: 0;
         }
 
         .brand-title {
             font-family: 'Cairo', sans-serif;
-            font-weight: 800; font-size: 1.25rem; line-height: 1.1;
+            font-weight: 800;
+            font-size: 1.12rem;
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .brand-subtitle { font-size: 0.7rem; opacity: 0.9; font-weight: 500; }
+        .brand-subtitle {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 6px;
+            flex-shrink: 0;
+        }
 
         .visitor-pill {
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.35);
             color: #ffffff;
             border-radius: 999px;
-            padding: 5px 11px;
+            padding: 0 11px;
+            height: 34px;
             font-size: 0.78rem;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
-            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .visitor-pill:hover {
             background: #ffffff;
             color: var(--kech-ochre-dark);
+        }
+
+        .header-icon-btn {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 767.98px) {
+            .brand-title {
+                font-size: 0.98rem;
+            }
+            .brand-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+            .visitor-pill {
+                width: 34px;
+                height: 34px;
+                padding: 0;
+                border-radius: 50%;
+            }
         }
 
         .live-pill {
@@ -109,6 +201,7 @@ rel="stylesheet">
             border-radius: 999px; padding: 5px 11px;
             font-size: 0.78rem; font-weight: 700;
             display: inline-flex; align-items: center; gap: 6px;
+            white-space: nowrap;
         }
 
         .pulse-dot {
@@ -129,8 +222,8 @@ rel="stylesheet">
         }
 
         .mode-btn {
-            border-radius: 14px; font-weight: 700; font-size: 0.9rem;
-            padding: 10px 14px; border: none; color: var(--kech-muted); background: transparent;
+            border-radius: 14px; font-weight: 700; font-size: 0.88rem;
+            padding: 10px 12px; border: none; color: var(--kech-muted); background: transparent;
         }
 
         .mode-btn.active {
@@ -202,7 +295,6 @@ rel="stylesheet">
             width: 100%;
             text-align: left;
             transition: all 0.2s ease;
-            cursor: pointer;
         }
 
         .zone-trigger-btn:hover {
@@ -433,7 +525,6 @@ rel="stylesheet">
             color: #ffffff !important; box-shadow: none !important;
         }
 
-        /* Welcome Modal Styling (Fixed Header + Scrollable Body + Fixed Footer) */
         .kech-welcome-popup {
             border-radius: 24px !important;
             padding: 0 !important;
@@ -441,8 +532,8 @@ rel="stylesheet">
             border: 2px solid rgba(200, 75, 49, 0.25) !important;
             width: min(94vw, 560px) !important;
             max-width: min(94vw, 560px) !important;
-            max-height: 90vh !important;
-            max-height: 90dvh !important;
+            max-height: 88vh !important;
+            max-height: 88dvh !important;
             display: flex !important;
             flex-direction: column !important;
             background: #ffffff !important;
@@ -462,14 +553,13 @@ rel="stylesheet">
         .kech-welcome-fixed-header {
             background: linear-gradient(135deg, var(--kech-ochre) 0%, #b53d24 100%);
             color: #ffffff;
-            padding: 16px 18px;
+            padding: 15px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
             flex-shrink: 0;
             border-bottom: 2px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 4px 16px rgba(200, 75, 49, 0.24);
         }
 
         .kech-welcome-scroll-body {
@@ -478,8 +568,6 @@ rel="stylesheet">
             -webkit-overflow-scrolling: touch;
             padding: 16px 18px;
             background-color: var(--kech-sand);
-            background-image: radial-gradient(#e6dfd5 1px, transparent 1px);
-            background-size: 18px 18px;
         }
 
         .kech-welcome-fixed-footer {
@@ -502,7 +590,6 @@ rel="stylesheet">
             align-items: flex-start;
             gap: 11px;
             text-align: left;
-            box-shadow: 0 4px 14px rgba(31, 36, 33, 0.04);
         }
 
         .kech-welcome-step-icon {
@@ -516,18 +603,11 @@ rel="stylesheet">
             font-size: 1rem;
         }
 
-        /* Swal2 Fullscreen Zones Popup Styling */
-        .swal2-container.swal2-backdrop-show {
-            z-index: 2000 !important;
-        }
-
         .kech-zones-swal-popup {
             width: 100vw !important; max-width: 100vw !important;
-            height: 100vh !important; height: 100dvh !important;
+            min-height: 100vh !important; min-height: 100dvh !important;
             margin: 0 !important; padding: 0 !important; border-radius: 0 !important;
             background-color: var(--kech-sand) !important;
-            background-image: radial-gradient(#e6dfd5 1px, transparent 1px) !important;
-            background-size: 20px 20px !important;
             display: flex !important; flex-direction: column !important; overflow: hidden !important;
         }
 
@@ -541,7 +621,7 @@ rel="stylesheet">
             background: linear-gradient(135deg, var(--kech-ochre) 0%, #b53d24 100%);
             color: #ffffff; padding: 14px 18px;
             display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            box-shadow: 0 6px 20px rgba(200, 75, 49, 0.25); flex-shrink: 0;
+            flex-shrink: 0;
         }
 
         .zone-swal-scroll {
@@ -568,7 +648,7 @@ rel="stylesheet">
         .dir-pill-btn {
             border-radius: 12px; padding: 8px 10px; font-size: 0.78rem; font-weight: 800;
             border: 1.5px solid #e2ddd5; background: #fcfbf9; color: var(--kech-dark);
-            cursor: pointer; transition: all 0.2s ease;
+            transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; gap: 5px;
         }
 
@@ -579,7 +659,7 @@ rel="stylesheet">
         .status-filter-pill {
             border-radius: 12px; padding: 7px 10px; font-size: 0.76rem; font-weight: 800;
             border: 1.5px solid #e2ddd5; background: #fcfbf9; color: var(--kech-dark);
-            cursor: pointer; transition: all 0.2s ease;
+            transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; gap: 5px;
         }
 
@@ -597,7 +677,7 @@ rel="stylesheet">
         .zone-tile-btn {
             background: #ffffff; border: 2px solid #e8e2d8; border-radius: 18px;
             padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
-            width: 100%; text-align: left; cursor: pointer; transition: all 0.2s ease;
+            width: 100%; text-align: left; transition: all 0.2s ease;
             box-shadow: 0 5px 16px rgba(31, 36, 33, 0.04);
         }
 
@@ -674,46 +754,56 @@ rel="stylesheet">
 </head>
 <body>
 
-    <header class="app-header d-flex align-items-center">
-        <div class="container d-flex align-items-center justify-content-between gap-2">
-            <a href="#" class="brand-logo" onclick="openWelcomeGuideSwal(); return false;" title="Présentation Marrakech Go">
-                <div class="brand-icon"><i class="fa-solid fa-mosque"></i></div>
-                <div>
-                    <div class="brand-title">Marrakech Go</div>
-                    <div class="brand-subtitle d-none d-sm-block">Tanaqol & Négociation Directe (GMT)</div>
+    <header class="app-header">
+        <div class="container h-100">
+            <div class="header-inner">
+                <a href="#" class="brand-logo" onclick="openWelcomeGuideSwal(); return false;" title="Présentation Marrakech Go">
+                    <div class="brand-icon"><i class="fa-solid fa-mosque"></i></div>
+                    <div class="min-w-0">
+                        <div class="brand-title">Marrakech Go</div>
+                        <div class="brand-subtitle d-none d-lg-block">Tanaqol & Négociation Directe (GMT)</div>
+                    </div>
+                </a>
+
+                <div class="header-actions">
+                    <button type="button" class="visitor-pill" id="visitorAuthBtn" onclick="openVisitorAuthSwal()" title="Inscription / Connexion">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span id="visitorAuthLabel" class="d-none d-md-inline">Inscription / Connexion</span>
+                    </button>
+
+                    <div class="live-pill d-none d-md-inline-flex">
+                        <span class="pulse-dot"></span>
+                        <span id="activeCountBadge">0</span>
+                        <span>Trajets</span>
+                    </div>
+
+                    <button type="button" class="btn btn-sm btn-light fw-bold text-dark header-icon-btn" onclick="openWelcomeGuideSwal()" 
+
+title="Guide & Bienvenue" aria-label="Guide & Bienvenue">
+                        <i class="fa-solid fa-question text-danger"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-sm btn-light fw-bold text-dark header-icon-btn d-md-none" id="refreshFeedBtnMobile" 
+
+onclick="fetchRidesFromServer(true)" title="Actualiser" aria-label="Actualiser">
+                        <i class="fa-solid fa-rotate text-danger"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3 text-dark d-none d-md-inline-flex align-items-
+
+center" style="height: 34px;" id="refreshFeedBtn" title="Actualiser">
+                        <i class="fa-solid fa-rotate text-danger"></i>
+                        <span class="ms-1">Actualiser</span>
+                    </button>
                 </div>
-            </a>
-
-            <div class="d-flex align-items-center gap-2">
-                <button type="button" class="visitor-pill" id="visitorAuthBtn" onclick="openVisitorAuthSwal()">
-                    <i class="fa-solid fa-user-check"></i>
-                    <span id="visitorAuthLabel">Inscription / Connexion</span>
-                </button>
-
-                <div class="live-pill d-none d-md-inline-flex">
-                    <span class="pulse-dot"></span>
-                    <span id="activeCountBadge">0</span>
-                    <span>Trajets</span>
-                </div>
-
-                <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark" style="width: 32px; height: 32px;" 
-
-onclick="openWelcomeGuideSwal()" title="Guide & Bienvenue">
-                    <i class="fa-solid fa-question text-danger"></i>
-                </button>
-
-                <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3 text-dark" id="refreshFeedBtn" title="Actualiser">
-                    <i class="fa-solid fa-rotate text-danger"></i>
-                    <span class="d-none d-lg-inline ms-1">Actualiser</span>
-                </button>
             </div>
         </div>
     </header>
 
     <main class="container">
-        <div class="mode-switcher d-grid grid-cols-2 gap-2 mb-3 mobile-only-tabs" style="display: grid; grid-template-columns: 1fr 1fr;">
+        <div class="mode-switcher mb-3 mobile-only-tabs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             <button type="button" class="mode-btn active" id="tabPassengerBtn" onclick="switchMobileView('passenger')">
-                <i class="fa-solid fa-hand-holding-dollar me-1"></i> Demander (Passager)
+                <i class="fa-solid fa-hand-holding-dollar me-1"></i> Demander
             </button>
             <button type="button" class="mode-btn" id="tabDriverBtn" onclick="switchMobileView('driver')">
                 <i class="fa-solid fa-taxi me-1"></i> Offres (<span id="tabDriverCount">0</span>)
@@ -736,11 +826,11 @@ onclick="openWelcomeGuideSwal()" title="Guide & Bienvenue">
 justify-content-between gap-2" style="font-size: 0.82rem;">
                             <div>
                                 <i class="fa-solid fa-circle-user me-1"></i>
-                                <strong>Inscription requise</strong> pour publier et gérer vos trajets (sans code secret).
+                                <strong>Inscription requise</strong> pour publier et gérer vos trajets.
                             </div>
-                            <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal
+                            <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1 flex-shrink-0" 
 
-('register')">
+onclick="openVisitorAuthSwal('register')">
                                 S'inscrire
                             </button>
                         </div>
@@ -757,7 +847,9 @@ justify-content-between gap-2" style="font-size: 0.82rem;">
                                     <label for="passengerPhone" class="form-label-kech">
                                         <span><i class="fa-brands fa-whatsapp text-success me-1"></i> N° WhatsApp</span>
                                     </label>
-                                    <input type="tel" class="form-control" id="passengerPhone" placeholder="Ex: 0661234567" required>
+                                    <input type="tel" inputmode="tel" class="form-control" id="passengerPhone" placeholder="Ex: 0661234567" 
+
+required>
                                 </div>
                             </div>
 
@@ -1041,6 +1133,14 @@ py-2">
         let zoneStatusFilter = 'ALL';
         let modalSearchDraft = '';
 
+        function unlockPageAfterModal() {
+            document.body.classList.remove('swal2-shown', 'swal2-height-auto');
+            document.documentElement.classList.remove('swal2-shown', 'swal2-height-auto');
+            document.body.style.overflow = '';
+            document.body.style.overflowY = 'auto';
+            document.body.style.paddingRight = '';
+        }
+
         function normalizeMoroccanPhoneDisplay(rawPhone) {
             let cleaned = String(rawPhone || '').replace(/^'+/, '').replace(/[^\d+]/g, '');
             if (cleaned.startsWith('+212')) {
@@ -1061,13 +1161,12 @@ py-2">
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            unlockPageAfterModal();
             loadVisitorSession();
             updateVisitorUI();
             setDefaultDateAndTimes();
             setupEventListeners();
             fetchRidesFromServer(true);
-
-            setTimeout(() => openWelcomeGuideSwal(), 250);
 
             setInterval(() => {
                 if (!document.hidden) fetchRidesFromServer(false);
@@ -1082,7 +1181,7 @@ py-2">
             const registerBtnHtml = !currentVisitor
                 ? `<button type="button" class="btn btn-sm fw-bold rounded-pill px-3 py-2 text-white" style="background: linear-gradient(135deg, 
 
-#c84b31 0%, #a33620 100%); border: none;" onclick="Swal.close(); setTimeout(() => openVisitorAuthSwal('register'), 150);">
+#c84b31 0%, #a33620 100%); border: none;" onclick="Swal.close(); unlockPageAfterModal(); setTimeout(() => openVisitorAuthSwal('register'), 150);">
                         <i class="fa-solid fa-user-plus me-1"></i>S'inscrire
                    </button>`
                 : '';
@@ -1091,8 +1190,10 @@ py-2">
                 showConfirmButton: false,
                 showCancelButton: false,
                 showCloseButton: false,
+                returnFocus: false,
                 allowOutsideClick: true,
                 allowEscapeKey: true,
+                didClose: unlockPageAfterModal,
                 customClass: {
                     popup: 'kech-welcome-popup',
                     htmlContainer: 'kech-welcome-html'
@@ -1102,7 +1203,7 @@ py-2">
                         <div class="d-flex align-items-center gap-2 min-w-0">
                             <div class="brand-icon flex-shrink-0"><i class="fa-solid fa-mosque"></i></div>
                             <div class="min-w-0">
-                                <div class="fw-bold fs-5 text-truncate" style="font-family: 'Cairo', sans-serif; line-height: 1.15;">Mar7ba bik f 
+                                <div class="fw-bold fs-6 text-truncate" style="font-family: 'Cairo', sans-serif; line-height: 1.15;">Mar7ba bik f 
 
 Marrakech Go</div>
                                 <small class="opacity-90 d-block text-truncate" style="font-size: 0.74rem;">Transport Urbain & Négociation Directe à 
@@ -1112,17 +1213,17 @@ Marrakech</small>
                         </div>
                         <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark flex-shrink-0" style="width: 34px; 
 
-height: 34px;" onclick="Swal.close()" aria-label="Fermer">
+height: 34px;" onclick="Swal.close(); unlockPageAfterModal();" aria-label="Fermer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
 
                     <div class="kech-welcome-scroll-body">
                         <div class="alert alert-light border rounded-4 py-2 px-3 mb-3 small shadow-sm">
-                            <strong class="text-danger"><i class="fa-solid fa-circle-info me-1"></i>Ta3rif (Présentation) :</strong>
-                            Marrakech Go permet aux <strong>passagers</strong> de publier leur trajet (départ, destination, horaire GMT et prix 
+                            <strong class="text-danger"><i class="fa-solid fa-circle-info me-1"></i>Ta3rif :</strong>
+                            Les <strong>passagers</strong> publient leur trajet (départ, destination, horaire GMT et prix proposé) et les 
 
-proposé) et aux <strong>chauffeurs</strong> d'accepter ou négocier directement sur WhatsApp, sans intermédiaire.
+<strong>chauffeurs</strong> acceptent ou négocient directement sur WhatsApp.
                         </div>
 
                         <div class="d-flex flex-column gap-2">
@@ -1131,10 +1232,8 @@ proposé) et aux <strong>chauffeurs</strong> d'accepter ou négocier directement
                                     <i class="fa-solid fa-user-check"></i>
                                 </div>
                                 <div class="small">
-                                    <div class="fw-bold text-dark">1. Compte Visiteur simple (Nom + Mot de passe)</div>
-                                    <div class="text-muted">Inscrivez-vous en 10 secondes (0 accepté au début du téléphone et du mot de 
-
-passe).</div>
+                                    <div class="fw-bold text-dark">1. Compte Visiteur simple</div>
+                                    <div class="text-muted">0 accepté au début du téléphone et du mot de passe.</div>
                                 </div>
                             </div>
 
@@ -1144,7 +1243,7 @@ passe).</div>
                                 </div>
                                 <div class="small">
                                     <div class="fw-bold text-dark">2. Négociation directe sur WhatsApp</div>
-                                    <div class="text-muted">Les chauffeurs acceptent votre tarif ou proposent un autre prix en un clic.</div>
+                                    <div class="text-muted">Acceptation ou contre-offre en un clic.</div>
                                 </div>
                             </div>
 
@@ -1154,9 +1253,7 @@ passe).</div>
                                 </div>
                                 <div class="small">
                                     <div class="fw-bold text-dark">3. Bouton "J'ai trouvé"</div>
-                                    <div class="text-muted">Dès que vous trouvez un chauffeur, cliquez sur <strong>J'ai trouvé</strong> pour passer 
-
-votre annonce en orange et stopper les appels.</div>
+                                    <div class="text-muted">Passe l'annonce en orange dès l'accord conclu.</div>
                                 </div>
                             </div>
                         </div>
@@ -1166,7 +1263,7 @@ votre annonce en orange et stopper les appels.</div>
                         <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 w-100">
                             <button type="button" class="btn btn-sm fw-bold rounded-pill px-4 py-2 text-white flex-grow-1" style="background: 
 
-linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="Swal.close()">
+linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="Swal.close(); unlockPageAfterModal();">
                                 <i class="fa-solid fa-play me-2"></i>Bismillah — Commencer
                             </button>
                             ${registerBtnHtml}
@@ -1222,12 +1319,14 @@ linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="Swal.
 
         function updateVisitorUI() {
             const labelEl = document.getElementById('visitorAuthLabel');
+            const authBtnEl = document.getElementById('visitorAuthBtn');
             const bannerEl = document.getElementById('visitorStatusBanner');
             const nameInput = document.getElementById('passengerName');
             const phoneInput = document.getElementById('passengerPhone');
 
             if (currentVisitor && currentVisitor.username) {
                 labelEl.textContent = currentVisitor.username;
+                authBtnEl.title = `Compte : ${currentVisitor.username}`;
                 nameInput.value = currentVisitor.username;
                 nameInput.readOnly = true;
                 if (currentVisitor.phone && !phoneInput.value) {
@@ -1242,14 +1341,15 @@ linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="Swal.
                         <i class="fa-solid fa-shield-check me-1"></i>
                         Connecté : <strong>${escapeHTML(currentVisitor.username)}</strong>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold px-2 py-1 flex-shrink-0" 
 
-('profile')">
+onclick="openVisitorAuthSwal('profile')">
                         Compte
                     </button>
                 `;
             } else {
                 labelEl.textContent = 'Inscription / Connexion';
+                authBtnEl.title = 'Inscription / Connexion';
                 nameInput.readOnly = false;
                 bannerEl.className = 'alert alert-warning border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-
 
@@ -1258,9 +1358,11 @@ linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="Swal.
                 bannerEl.innerHTML = `
                     <div>
                         <i class="fa-solid fa-circle-user me-1"></i>
-                        <strong>Inscription requise</strong> pour publier et gérer vos trajets (sans code secret).
+                        <strong>Inscription requise</strong> pour publier et gérer vos trajets.
                     </div>
-                    <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal('register')">
+                    <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1 flex-shrink-0" onclick="openVisitorAuthSwal
+
+('register')">
                         S'inscrire
                     </button>
                 `;
@@ -1271,15 +1373,15 @@ linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="Swal.
             if (currentVisitor && defaultTab === 'profile') {
                 Swal.fire({
                     title: 'Compte Visiteur',
+                    returnFocus: false,
+                    didClose: unlockPageAfterModal,
                     html: `
                         <div class="text-start small">
                             <p class="mb-2"><strong>Nom :</strong> ${escapeHTML(currentVisitor.username)}</p>
                             <p class="mb-3"><strong>WhatsApp :</strong> ${escapeHTML(normalizeMoroccanPhoneDisplay(currentVisitor.phone || '-'))}
 
 </p>
-                            <p class="text-muted mb-0">Vous pouvez gérer vos trajets (J'ai trouvé, Rouvrir, Clôturer) directement avec votre mot de 
-
-passe.</p>
+                            <p class="text-muted mb-0">Gérez vos trajets (J'ai trouvé, Rouvrir, Clôturer) avec votre mot de passe.</p>
                         </div>
                     `,
                     icon: 'info',
@@ -1292,6 +1394,7 @@ passe.</p>
                     if (res.dismiss === Swal.DismissReason.cancel) {
                         logoutVisitorSession();
                     }
+                    unlockPageAfterModal();
                 });
                 return;
             }
@@ -1301,6 +1404,8 @@ passe.</p>
 
             Swal.fire({
                 title: mode === 'register' ? 'Inscription Visiteur' : 'Connexion Visiteur',
+                returnFocus: false,
+                didClose: unlockPageAfterModal,
                 html: `
                     <div class="text-start">
                         <div class="btn-group w-100 mb-3" role="group">
@@ -1420,9 +1525,11 @@ value="${escapeHTML(prefilledPhone)}">
                         icon: 'success',
                         title: `Mar7ba ${result.value.username} !`,
                         showConfirmButton: false,
-                        timer: 1800
+                        timer: 1800,
+                        didClose: unlockPageAfterModal
                     });
                 }
+                unlockPageAfterModal();
             });
         }
 
@@ -1446,8 +1553,10 @@ value="${escapeHTML(prefilledPhone)}">
                 showConfirmButton: false,
                 showCancelButton: false,
                 showCloseButton: false,
+                returnFocus: false,
                 allowOutsideClick: true,
                 allowEscapeKey: true,
+                didClose: unlockPageAfterModal,
                 customClass: {
                     popup: 'kech-zones-swal-popup',
                     htmlContainer: 'kech-zones-swal-html'
@@ -1463,7 +1572,7 @@ value="${escapeHTML(prefilledPhone)}">
                         </div>
                         <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark" style="width: 34px; height: 34px;" 
 
-onclick="Swal.close()" aria-label="Fermer">
+onclick="Swal.close(); unlockPageAfterModal();" aria-label="Fermer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
@@ -1556,7 +1665,9 @@ onclick="setSwalZoneStatus('ACTIVE')">
                             <i class="fa-solid fa-code me-1 text-warning"></i>
                             Marrakech Go &copy; 2026 — Créé par : <span class="footer-author">M.Seddik Elidrissi</span>
                         </small>
-                        <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3 text-dark" onclick="Swal.close()">
+                        <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3 text-dark" onclick="Swal.close(); 
+
+unlockPageAfterModal();">
                             Fermer
                         </button>
                     </div>
@@ -1600,6 +1711,7 @@ onclick="setSwalZoneStatus('ACTIVE')">
             updateZoneFilterUI();
             renderRides(true);
             Swal.close();
+            unlockPageAfterModal();
         }
 
         function rideMatchesZoneByDirection(ride, zoneId, direction) {
@@ -2012,7 +2124,8 @@ ${item.matchedCount}</span>` : ''}
                 Swal.fire({
                     toast: true, position: 'top-end', icon: 'info',
                     title: 'Heure GMT réglée sur maintenant (+30 min)',
-                    showConfirmButton: false, timer: 1800
+                    showConfirmButton: false, timer: 1800,
+                    didClose: unlockPageAfterModal
                 });
             });
 
@@ -2090,12 +2203,15 @@ ${item.matchedCount}</span>` : ''}
                 const resAuth = await Swal.fire({
                     icon: 'info',
                     title: 'Inscription Visiteur',
-                    text: 'Inscrivez-vous avec votre nom et mot de passe pour publier votre demande (sans code secret).',
+                    text: 'Inscrivez-vous avec votre nom et mot de passe pour publier votre demande.',
                     confirmButtonText: 'S\'inscrire / Se connecter',
                     confirmButtonColor: '#c84b31',
                     showCancelButton: true,
-                    cancelButtonText: 'Annuler'
+                    cancelButtonText: 'Annuler',
+                    returnFocus: false,
+                    didClose: unlockPageAfterModal
                 });
+                unlockPageAfterModal();
                 if (resAuth.isConfirmed) {
                     openVisitorAuthSwal('register');
                 }
@@ -2123,7 +2239,7 @@ ${item.matchedCount}</span>` : ''}
             if (pickupSelect.value === 'AUTRE' && !pickup) {
                 Swal.fire({ icon: 'warning', title: 'Lieu de départ manquant', text: '3afak kteb smiyat l-blassa (point de départ).', 
 
-confirmButtonColor: '#c84b31' })
+confirmButtonColor: '#c84b31', returnFocus: false, didClose: unlockPageAfterModal })
                     .then(() => pickupCustomInput.focus());
                 return;
             }
@@ -2131,7 +2247,7 @@ confirmButtonColor: '#c84b31' })
             if (dropoffSelect.value === 'AUTRE' && !dropoff) {
                 Swal.fire({ icon: 'warning', title: 'Destination manquante', text: '3afak kteb smiyat l-blassa (destination).', confirmButtonColor: 
 
-'#c84b31' })
+'#c84b31', returnFocus: false, didClose: unlockPageAfterModal })
                     .then(() => dropoffCustomInput.focus());
                 return;
             }
@@ -2140,7 +2256,9 @@ confirmButtonColor: '#c84b31' })
                 Swal.fire({
                     icon: 'warning', title: 'Informations manquantes',
                     text: '3afak 3emmer kamel les champs (WhatsApp valide ex: 0661234567, Min, Ila, Date, Heure et Prix >= 5 DH).',
-                    confirmButtonColor: '#c84b31'
+                    confirmButtonColor: '#c84b31',
+                    returnFocus: false,
+                    didClose: unlockPageAfterModal
                 });
                 return;
             }
@@ -2221,15 +2339,20 @@ trouvé"</strong> pour passer la carte en orange et stopper les autres offres.
                         </div>
                     `,
                     confirmButtonText: 'Voir les offres en direct',
-                    confirmButtonColor: '#1b6b52'
+                    confirmButtonColor: '#1b6b52',
+                    returnFocus: false,
+                    didClose: unlockPageAfterModal
                 }).then(() => {
+                    unlockPageAfterModal();
                     if (window.innerWidth < 992) switchMobileView('driver');
                 });
             } catch (err) {
                 Swal.fire({
                     icon: 'error', title: 'Erreur de publication',
                     text: err.message || 'Impossible de publier votre demande pour le moment.',
-                    confirmButtonColor: '#c84b31'
+                    confirmButtonColor: '#c84b31',
+                    returnFocus: false,
+                    didClose: unlockPageAfterModal
                 });
             } finally {
                 submitBtn.disabled = false;
@@ -2474,8 +2597,11 @@ le jour suivant à 00:00 GMT.
                 confirmButtonColor: markAsFound ? '#ea580c' : '#1b6b52',
                 cancelButtonColor: '#6c757d',
                 confirmButtonText: markAsFound ? 'Oui, J\'ai trouvé' : 'Oui, rouvrir',
-                cancelButtonText: 'Annuler'
+                cancelButtonText: 'Annuler',
+                returnFocus: false,
+                didClose: unlockPageAfterModal
             });
+            unlockPageAfterModal();
 
             if (!confirmRes.isConfirmed) return;
 
@@ -2499,10 +2625,13 @@ le jour suivant à 00:00 GMT.
                 Swal.fire({
                     toast: true, position: 'top-end', icon: 'success',
                     title: markAsFound ? 'Trajet marqué "J\'ai trouvé" (Orange)' : 'Trajet rouvert aux offres',
-                    showConfirmButton: false, timer: 1800
+                    showConfirmButton: false, timer: 1800,
+                    didClose: unlockPageAfterModal
                 });
             } catch (err) {
-                Swal.fire('Erreur', err.message || 'Impossible de mettre à jour le statut.', 'error');
+                Swal.fire({ title: 'Erreur', text: err.message || 'Impossible de mettre à jour le statut.', icon: 'error', returnFocus: false, 
+
+didClose: unlockPageAfterModal });
             }
         }
 
@@ -2512,6 +2641,8 @@ le jour suivant à 00:00 GMT.
 
             Swal.fire({
                 title: 'Négocier le tarif (Contre-offre)',
+                returnFocus: false,
+                didClose: unlockPageAfterModal,
                 html: `
                     <p class="small text-muted mb-2">
                         Trajet : <b>${escapeHTML(ride.pickup)}</b> <i class="fa-solid fa-arrow-right"></i> <b>${escapeHTML(ride.dropoff)}</b><br>
@@ -2535,6 +2666,7 @@ max="3000">
                     return val;
                 }
             }).then((result) => {
+                unlockPageAfterModal();
                 if (result.isConfirmed) {
                     const counterPrice = result.value;
                     const waNumber = formatMoroccanWhatsAppNumber(ride.phone);
@@ -2562,8 +2694,11 @@ mtaf9?`;
                 confirmButtonColor: '#c84b31',
                 cancelButtonColor: '#6c757d',
                 confirmButtonText: 'Oui, clôturer',
-                cancelButtonText: 'Annuler'
+                cancelButtonText: 'Annuler',
+                returnFocus: false,
+                didClose: unlockPageAfterModal
             }).then(async (result) => {
+                unlockPageAfterModal();
                 if (result.isConfirmed) {
                     try {
                         const res = await sendActionToServer({
@@ -2580,16 +2715,20 @@ mtaf9?`;
                         Swal.fire({
                             toast: true, position: 'top-end', icon: 'success',
                             title: 'Votre trajet a été clôturé',
-                            showConfirmButton: false, timer: 1800
+                            showConfirmButton: false, timer: 1800,
+                            didClose: unlockPageAfterModal
                         });
                     } catch (err) {
-                        Swal.fire('Erreur', err.message || 'Impossible de clôturer le trajet.', 'error');
+                        Swal.fire({ title: 'Erreur', text: err.message || 'Impossible de clôturer le trajet.', icon: 'error', returnFocus: false, 
+
+didClose: unlockPageAfterModal });
                     }
                 }
             });
         }
 
         function switchMobileView(view) {
+            unlockPageAfterModal();
             const passengerSec = document.getElementById('passengerSection');
             const driverSec = document.getElementById('driverSection');
             const tabPassengerBtn = document.getElementById('tabPassengerBtn');
