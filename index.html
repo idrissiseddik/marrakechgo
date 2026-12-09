@@ -7,9 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" 
-
-rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
@@ -426,7 +424,6 @@ rel="stylesheet">
             color: #ffffff !important; box-shadow: none !important;
         }
 
-        /* Offcanvas Plein Ecran : invisible & sans pointer-events quand fermé */
         .kech-fullscreen-ltr-offcanvas {
             position: fixed;
             inset: 0;
@@ -441,20 +438,22 @@ rel="stylesheet">
             flex-direction: column;
             opacity: 0;
             transform: translateX(-100%);
-            transition: transform 0.3s ease, opacity 0.25s ease;
         }
 
-        .kech-fullscreen-ltr-offcanvas.is-visible {
-            display: flex !important;
-            z-index: 2050 !important;
-        }
-
+        .kech-fullscreen-ltr-offcanvas.is-visible,
         .kech-fullscreen-ltr-offcanvas.is-open {
             display: flex !important;
             z-index: 2050 !important;
             opacity: 1 !important;
             transform: translateX(0) !important;
             pointer-events: auto !important;
+        }
+
+        .kech-fullscreen-ltr-offcanvas button {
+            pointer-events: auto !important;
+            cursor: pointer !important;
+            position: relative;
+            z-index: 5;
         }
 
         .kech-offcanvas-header {
@@ -473,7 +472,7 @@ rel="stylesheet">
 
         .kech-offcanvas-close-btn {
             position: relative;
-            z-index: 30;
+            z-index: 30 !important;
             width: 40px;
             height: 40px;
             min-width: 40px;
@@ -501,6 +500,8 @@ rel="stylesheet">
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
             padding: 18px 16px 28px;
+            position: relative;
+            z-index: 2;
         }
 
         .kech-offcanvas-footer-centered {
@@ -635,9 +636,7 @@ rel="stylesheet">
 
         .zone-count-pill.has-rides { background: var(--kech-emerald-soft); color: var(--kech-emerald); border: 1px solid rgba(27, 107, 82, 0.25); }
         .zone-count-pill.no-rides { background: #f1f3f2; color: #7b857f; border: 1px solid #e2e6e4; }
-        .zone-tile-btn.active-zone .zone-count-pill { background: rgba(255, 255, 255, 0.22); color: #ffffff; border-color: rgba(255, 255, 255, 
-
-0.35); }
+        .zone-tile-btn.active-zone .zone-count-pill { background: rgba(255, 255, 255, 0.22); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
 
         .app-footer {
             position: fixed; bottom: 0; left: 0; right: 0; height: var(--footer-height);
@@ -674,9 +673,7 @@ rel="stylesheet">
                     <span>Trajets</span>
                 </div>
 
-                <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark" style="width: 34px; height: 34px;" 
-
-onclick="openWelcomeOffcanvas()" title="Guide & Bienvenue">
+                <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark" style="width: 34px; height: 34px;" onclick="openWelcomeOffcanvas()" title="Guide & Bienvenue">
                     <i class="fa-solid fa-question text-danger"></i>
                 </button>
 
@@ -709,16 +706,12 @@ onclick="openWelcomeOffcanvas()" title="Guide & Bienvenue">
                     </div>
 
                     <div class="p-3 p-sm-4">
-                        <div id="visitorStatusBanner" class="alert alert-warning border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center 
-
-justify-content-between gap-2" style="font-size: 0.82rem;">
+                        <div id="visitorStatusBanner" class="alert alert-warning border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-2" style="font-size: 0.82rem;">
                             <div>
                                 <i class="fa-solid fa-circle-user me-1"></i>
                                 <strong>Inscription requise</strong> pour publier et gérer vos trajets (sans code secret).
                             </div>
-                            <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal
-
-('register')">
+                            <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal('register')">
                                 S'inscrire
                             </button>
                         </div>
@@ -765,18 +758,14 @@ justify-content-between gap-2" style="font-size: 0.82rem;">
                                         <option value="Tamansourt">Tamansourt</option>
                                         <option value="AUTRE" class="fw-bold text-danger">➕ Autre (Saisir un lieu...)</option>
                                     </select>
-                                    <button class="btn btn-outline-secondary" type="button" id="swapLocationsBtn" title="Inverser" style="border-
-
-radius: 0 14px 14px 0; border-color: #e2ddd5;">
+                                    <button class="btn btn-outline-secondary" type="button" id="swapLocationsBtn" title="Inverser" style="border-radius: 0 14px 14px 0; border-color: #e2ddd5;">
                                         <i class="fa-solid fa-arrows-up-down"></i>
                                     </button>
                                 </div>
                                 <div id="pickupCustomWrapper" class="mt-2 d-none">
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="fa-solid fa-pen-to-square text-danger"></i></span>
-                                        <input type="text" class="form-control" id="pickupCustomInput" placeholder="Saisir le quartier ou l'adresse 
-
-de départ...">
+                                        <input type="text" class="form-control" id="pickupCustomInput" placeholder="Saisir le quartier ou l'adresse de départ...">
                                     </div>
                                 </div>
                             </div>
@@ -809,9 +798,7 @@ de départ...">
                                 <div id="dropoffCustomWrapper" class="mt-2 d-none">
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="fa-solid fa-pen-to-square text-success"></i></span>
-                                        <input type="text" class="form-control" id="dropoffCustomInput" placeholder="Saisir le quartier ou l'adresse 
-
-de destination...">
+                                        <input type="text" class="form-control" id="dropoffCustomInput" placeholder="Saisir le quartier ou l'adresse de destination...">
                                     </div>
                                 </div>
                             </div>
@@ -829,9 +816,7 @@ de destination...">
                                     <span><i class="fa-regular fa-clock text-warning me-1"></i> Créneau horaire (GMT)</span>
                                     <div>
                                         <span class="darija-tag me-1">Bin / O</span>
-                                        <button type="button" class="btn btn-xs btn-outline-dark py-0 px-2 rounded-pill" id="nowTimeBtn" 
-
-style="font-size: 0.72rem; font-weight: 700;">
+                                        <button type="button" class="btn btn-xs btn-outline-dark py-0 px-2 rounded-pill" id="nowTimeBtn" style="font-size: 0.72rem; font-weight: 700;">
                                             Daba GMT (+30m)
                                         </button>
                                     </div>
@@ -893,9 +878,7 @@ style="font-size: 0.72rem; font-weight: 700;">
                                 <div class="d-flex align-items-center gap-2">
                                     <button type="button" class="price-step-btn" id="decreasePriceBtn">-5</button>
                                     <div class="input-group">
-                                        <input type="number" class="form-control price-input" id="proposedPrice" value="25" min="5" max="2000" 
-
-step="1" required>
+                                        <input type="number" class="form-control price-input" id="proposedPrice" value="25" min="5" max="2000" step="1" required>
                                         <span class="input-group-text bg-white text-success fw-bold">DH</span>
                                     </div>
                                     <button type="button" class="price-step-btn" id="increasePriceBtn">+5</button>
@@ -903,9 +886,7 @@ step="1" required>
                             </div>
 
                             <div class="mb-3">
-                                <input type="text" class="form-control form-control-sm" id="rideNotes" placeholder="Note optionnelle (Ex: 2 valises, 
-
-3 personnes...)">
+                                <input type="text" class="form-control form-control-sm" id="rideNotes" placeholder="Note optionnelle (Ex: 2 valises, 3 personnes...)">
                             </div>
 
                             <button type="submit" class="btn btn-submit-kech w-100 d-flex align-items-center justify-content-center gap-2">
@@ -952,9 +933,7 @@ step="1" required>
                         </div>
                     </div>
 
-                    <div id="activeZoneChipRow" class="mt-2 d-none d-flex align-items-center justify-content-between bg-light border rounded-3 px-3 
-
-py-2">
+                    <div id="activeZoneChipRow" class="mt-2 d-none d-flex align-items-center justify-content-between bg-light border rounded-3 px-3 py-2">
                         <small class="fw-bold text-dark">
                             <i class="fa-solid fa-filter text-danger me-1"></i>
                             Filtre actif : <span id="activeZoneChipText" class="text-danger"></span>
@@ -971,19 +950,13 @@ py-2">
     </main>
 
     <!-- Offcanvas 1 : Page Plein Écran de Démarrage / Présentation -->
-    <div class="kech-fullscreen-ltr-offcanvas is-visible is-open" id="welcomeOffcanvas" role="dialog" aria-modal="true" aria-
-
-labelledby="welcomeOffcanvasLabel">
+    <div class="kech-fullscreen-ltr-offcanvas is-visible is-open" id="welcomeOffcanvas" role="dialog" aria-modal="true" aria-labelledby="welcomeOffcanvasLabel">
         <div class="kech-offcanvas-header">
             <div class="d-flex align-items-center gap-2 min-w-0">
                 <div class="brand-icon flex-shrink-0"><i class="fa-solid fa-mosque"></i></div>
                 <div class="min-w-0">
-                    <div id="welcomeOffcanvasLabel" class="fw-bold fs-6 text-truncate" style="font-family: 'Cairo', sans-serif; line-height: 
-
-1.15;">Mar7ba bik f Marrakech Go</div>
-                    <small class="opacity-90 d-block text-truncate" style="font-size: 0.74rem;">Transport Urbain & Négociation Directe à 
-
-Marrakech</small>
+                    <div id="welcomeOffcanvasLabel" class="fw-bold fs-6 text-truncate" style="font-family: 'Cairo', sans-serif; line-height: 1.15;">Mar7ba bik f Marrakech Go</div>
+                    <small class="opacity-90 d-block text-truncate" style="font-size: 0.74rem;">Transport Urbain & Négociation Directe à Marrakech</small>
                 </div>
             </div>
             <button type="button" class="kech-offcanvas-close-btn" onclick="closeWelcomeOffcanvas()" aria-label="Fermer">
@@ -1003,11 +976,7 @@ Marrakech</small>
                         </span>
                     </div>
                     <p class="mb-0 text-dark" style="font-size: 0.93rem; line-height: 1.6;">
-                        <strong>Marrakech Go</strong> permet aux <strong>passagers</strong> de publier leur trajet à Marrakech (départ, destination, 
-
-créneau horaire GMT et prix proposé en DH) et aux <strong>chauffeurs</strong> d'accepter ou négocier directement sur <strong>WhatsApp</strong>, sans 
-
-intermédiaire.
+                        <strong>Marrakech Go</strong> permet aux <strong>passagers</strong> de publier leur trajet à Marrakech (départ, destination, créneau horaire GMT et prix proposé en DH) et aux <strong>chauffeurs</strong> d'accepter ou négocier directement sur <strong>WhatsApp</strong>, sans intermédiaire.
                     </p>
                 </div>
 
@@ -1028,9 +997,7 @@ intermédiaire.
                         </div>
                         <div>
                             <div class="fw-bold text-dark mb-1">2. Négociation directe sur WhatsApp</div>
-                            <div class="small text-muted">Les chauffeurs acceptent votre tarif ou proposent une contre-offre en un clic via 
-
-WhatsApp.</div>
+                            <div class="small text-muted">Les chauffeurs acceptent votre tarif ou proposent une contre-offre en un clic via WhatsApp.</div>
                         </div>
                     </div>
 
@@ -1040,9 +1007,7 @@ WhatsApp.</div>
                         </div>
                         <div>
                             <div class="fw-bold text-dark mb-1">3. Bouton "J'ai trouvé"</div>
-                            <div class="small text-muted">Dès que vous trouvez un chauffeur, cliquez sur <strong>J'ai trouvé</strong> pour passer 
-
-votre carte en orange et stopper les nouvelles offres.</div>
+                            <div class="small text-muted">Dès que vous trouvez un chauffeur, cliquez sur <strong>J'ai trouvé</strong> pour passer votre carte en orange et stopper les nouvelles offres.</div>
                         </div>
                     </div>
 
@@ -1052,22 +1017,16 @@ votre carte en orange et stopper les nouvelles offres.</div>
                         </div>
                         <div>
                             <div class="fw-bold text-dark mb-1">4. Filtre dynamique par quartier</div>
-                            <div class="small text-muted">Filtrez les trajets par quartier (Guéliz, Médina, Gare, M'hamid, Targa...) en Départ, 
-
-Destination ou les deux.</div>
+                            <div class="small text-muted">Filtrez les trajets par quartier (Guéliz, Médina, Gare, M'hamid, Targa...) en Départ, Destination ou les deux.</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 pb-2" id="welcomeOffcanvasActions">
-                    <button type="button" class="btn fw-bold rounded-pill px-4 py-2 text-white" style="background: linear-gradient(135deg, #1b6b52 
-
-0%, #14533e 100%); border: none;" onclick="closeWelcomeOffcanvas()">
+                    <button type="button" class="btn fw-bold rounded-pill px-4 py-2 text-white" style="background: linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="closeWelcomeOffcanvas()">
                         <i class="fa-solid fa-play me-2"></i>Bismillah — Commencer
                     </button>
-                    <button type="button" id="welcomeRegisterActionBtn" class="btn fw-bold rounded-pill px-4 py-2 text-white" style="background: 
-
-linear-gradient(135deg, #c84b31 0%, #a33620 100%); border: none;" onclick="openRegisterFromWelcome()">
+                    <button type="button" id="welcomeRegisterActionBtn" class="btn fw-bold rounded-pill px-4 py-2 text-white" style="background: linear-gradient(135deg, #c84b31 0%, #a33620 100%); border: none;" onclick="openRegisterFromWelcome()">
                         <i class="fa-solid fa-user-plus me-2"></i>S'inscrire maintenant
                     </button>
                 </div>
@@ -1088,12 +1047,8 @@ linear-gradient(135deg, #c84b31 0%, #a33620 100%); border: none;" onclick="openR
             <div class="d-flex align-items-center gap-2 min-w-0">
                 <div class="brand-icon flex-shrink-0"><i class="fa-solid fa-map-location-dot"></i></div>
                 <div class="min-w-0">
-                    <div id="zonesOffcanvasLabel" class="fw-bold fs-6 text-truncate" style="font-family: 'Cairo', sans-serif;">Choisir un quartier à 
-
-Marrakech</div>
-                    <small class="opacity-90 d-block text-truncate" style="font-size: 0.73rem;">Dynamique : Départ, Destination, Accords & 
-
-Véhicules</small>
+                    <div id="zonesOffcanvasLabel" class="fw-bold fs-6 text-truncate" style="font-family: 'Cairo', sans-serif;">Choisir un quartier à Marrakech</div>
+                    <small class="opacity-90 d-block text-truncate" style="font-size: 0.73rem;">Dynamique : Départ, Destination, Accords & Véhicules</small>
                 </div>
             </div>
             <button type="button" class="kech-offcanvas-close-btn" onclick="closeZonesOffcanvas()" aria-label="Fermer">
@@ -1112,12 +1067,8 @@ Véhicules</small>
                         <span class="input-group-text bg-white border-end-0">
                             <i class="fa-solid fa-location-crosshairs text-danger"></i>
                         </span>
-                        <input type="text" class="form-control border-start-0 border-end-0" id="offcanvasZoneSearchInput" placeholder="Tapez un 
-
-quartier (Guéliz, M'hamid, Targa, Gare, Tamansourt...)" oninput="handleOffcanvasZoneSearch(this.value)">
-                        <button class="btn btn-outline-secondary bg-white border-start-0" type="button" onclick="clearOffcanvasZoneSearch()" 
-
-title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: #e2ddd5;">
+                        <input type="text" class="form-control border-start-0 border-end-0" id="offcanvasZoneSearchInput" placeholder="Tapez un quartier (Guéliz, M'hamid, Targa, Gare, Tamansourt...)" oninput="handleOffcanvasZoneSearch(this.value)">
+                        <button class="btn btn-outline-secondary bg-white border-start-0" type="button" onclick="clearOffcanvasZoneSearch()" title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: #e2ddd5;">
                             <i class="fa-solid fa-eraser"></i>
                         </button>
                     </div>
@@ -1140,9 +1091,7 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
 
                     <div class="small fw-bold text-muted mb-2">État des trajets (Dynamique) :</div>
                     <div class="direction-toggle-group" role="group" aria-label="État des trajets">
-                        <button type="button" id="statusBtnALL" class="status-filter-pill active-status-all" onclick="setOffcanvasZoneStatus
-
-('ALL')">
+                        <button type="button" id="statusBtnALL" class="status-filter-pill active-status-all" onclick="setOffcanvasZoneStatus('ALL')">
                             <i class="fa-solid fa-layer-group"></i>
                             <span>Tous</span>
                         </button>
@@ -1225,44 +1174,20 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
         let zoneStatusFilter = 'ALL';
         let modalSearchDraft = '';
 
-        const offcanvasTimers = {};
-
         function openFullscreenOffcanvas(elId) {
             const el = document.getElementById(elId);
             if (!el) return;
-
-            if (offcanvasTimers[elId]) {
-                clearTimeout(offcanvasTimers[elId]);
-                offcanvasTimers[elId] = null;
-            }
-
-            el.classList.add('is-visible');
-            requestAnimationFrame(() => {
-                el.classList.add('is-open');
-            });
+            el.classList.add('is-visible', 'is-open');
         }
 
         function closeFullscreenOffcanvas(elId, onAfterClose) {
             const el = document.getElementById(elId);
-            if (!el) {
-                if (typeof onAfterClose === 'function') onAfterClose();
-                return;
+            if (el) {
+                el.classList.remove('is-open', 'is-visible');
             }
-
-            if (offcanvasTimers[elId]) {
-                clearTimeout(offcanvasTimers[elId]);
-                offcanvasTimers[elId] = null;
+            if (typeof onAfterClose === 'function') {
+                onAfterClose();
             }
-
-            el.classList.remove('is-open');
-
-            offcanvasTimers[elId] = setTimeout(() => {
-                el.classList.remove('is-visible');
-                offcanvasTimers[elId] = null;
-                if (typeof onAfterClose === 'function') {
-                    onAfterClose();
-                }
-            }, 280);
         }
 
         function normalizeMoroccanPhoneDisplay(rawPhone) {
@@ -1322,9 +1247,8 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
         }
 
         function openRegisterFromWelcome() {
-            closeWelcomeOffcanvas(() => {
-                openVisitorAuthSwal('register');
-            });
+            closeWelcomeOffcanvas();
+            openVisitorAuthSwal('register');
         }
 
         function loadVisitorSession() {
@@ -1378,26 +1302,20 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
                 if (currentVisitor.phone && !phoneInput.value) {
                     phoneInput.value = normalizeMoroccanPhoneDisplay(currentVisitor.phone);
                 }
-                bannerEl.className = 'alert alert-success border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-
-
-2';
+                bannerEl.className = 'alert alert-success border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-2';
                 bannerEl.style.fontSize = '0.82rem';
                 bannerEl.innerHTML = `
                     <div>
                         <i class="fa-solid fa-shield-check me-1"></i>
                         Connecté : <strong>${escapeHTML(currentVisitor.username)}</strong>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal
-
-('profile')">
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal('profile')">
                         Compte
                     </button>
                 `;
             } else {
                 nameInput.readOnly = false;
-                bannerEl.className = 'alert alert-warning border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-
-
-2';
+                bannerEl.className = 'alert alert-warning border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-2';
                 bannerEl.style.fontSize = '0.82rem';
                 bannerEl.innerHTML = `
                     <div>
@@ -1418,12 +1336,8 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
                     html: `
                         <div class="text-start small">
                             <p class="mb-2"><strong>Nom :</strong> ${escapeHTML(currentVisitor.username)}</p>
-                            <p class="mb-3"><strong>WhatsApp :</strong> ${escapeHTML(normalizeMoroccanPhoneDisplay(currentVisitor.phone || '-'))}
-
-</p>
-                            <p class="text-muted mb-0">Vous pouvez gérer vos trajets (J'ai trouvé, Rouvrir, Clôturer) directement avec votre mot de 
-
-passe.</p>
+                            <p class="mb-3"><strong>WhatsApp :</strong> ${escapeHTML(normalizeMoroccanPhoneDisplay(currentVisitor.phone || '-'))}</p>
+                            <p class="text-muted mb-0">Vous pouvez gérer vos trajets (J'ai trouvé, Rouvrir, Clôturer) directement avec votre mot de passe.</p>
                         </div>
                     `,
                     icon: 'info',
@@ -1448,30 +1362,22 @@ passe.</p>
                 html: `
                     <div class="text-start">
                         <div class="btn-group w-100 mb-3" role="group">
-                            <button type="button" id="authTabReg" class="btn btn-sm ${mode === 'register' ? 'btn-danger' : 'btn-outline-secondary'} 
-
-fw-bold" onclick="switchAuthModalTab('register')">
+                            <button type="button" id="authTabReg" class="btn btn-sm ${mode === 'register' ? 'btn-danger' : 'btn-outline-secondary'} fw-bold" onclick="switchAuthModalTab('register')">
                                 Nouvelle Inscription
                             </button>
-                            <button type="button" id="authTabLog" class="btn btn-sm ${mode === 'login' ? 'btn-success' : 'btn-outline-secondary'} 
-
-fw-bold" onclick="switchAuthModalTab('login')">
+                            <button type="button" id="authTabLog" class="btn btn-sm ${mode === 'login' ? 'btn-success' : 'btn-outline-secondary'} fw-bold" onclick="switchAuthModalTab('login')">
                                 Déjà inscrit (Connexion)
                             </button>
                         </div>
 
                         <div class="mb-2">
                             <label class="form-label small fw-bold mb-1">Votre Nom</label>
-                            <input type="text" id="swalAuthUsername" class="form-control" placeholder="Ex: Youssef" value="${currentVisitor ? 
-
-escapeHTML(currentVisitor.username) : ''}">
+                            <input type="text" id="swalAuthUsername" class="form-control" placeholder="Ex: Youssef" value="${currentVisitor ? escapeHTML(currentVisitor.username) : ''}">
                         </div>
 
                         <div class="mb-2" id="swalAuthPhoneWrap" style="${mode === 'login' ? 'display:none;' : ''}">
                             <label class="form-label small fw-bold mb-1">N° WhatsApp</label>
-                            <input type="tel" inputmode="tel" id="swalAuthPhone" class="form-control" placeholder="Ex: 0661234567" 
-
-value="${escapeHTML(prefilledPhone)}">
+                            <input type="tel" inputmode="tel" id="swalAuthPhone" class="form-control" placeholder="Ex: 0661234567" value="${escapeHTML(prefilledPhone)}">
                         </div>
 
                         <div class="mb-1">
@@ -1731,18 +1637,14 @@ value="${escapeHTML(prefilledPhone)}">
                     ? 'Actifs'
                     : 'Tous états';
 
-            summaryEl.innerHTML = `<i class="fa-solid fa-layer-group text-danger me-1"></i> ${filteredItems.length} zone${filteredItems.length > 1 ? 
-
-'s' : ''} • <strong class="text-dark">${modeLabel}</strong> • <span class="text-warning fw-bold">${statusLabel}</span>`;
+            summaryEl.innerHTML = `<i class="fa-solid fa-layer-group text-danger me-1"></i> ${filteredItems.length} zone${filteredItems.length > 1 ? 's' : ''} • <strong class="text-dark">${modeLabel}</strong> • <span class="text-warning fw-bold">${statusLabel}</span>`;
 
             if (filteredItems.length === 0) {
                 gridEl.innerHTML = `
                     <div class="kech-card p-4 text-center" style="grid-column: 1 / -1;">
                         <i class="fa-solid fa-map-pin fa-2x text-muted mb-2"></i>
                         <p class="fw-bold mb-1">Aucun quartier trouvé pour "${escapeHTML(query)}"</p>
-                        <button type="button" class="btn btn-sm btn-danger rounded-pill mt-2 px-3 fw-bold" onclick="selectZoneAndCloseOffcanvas
-
-('${escapeHTML(query.replace(/'/g, "\\'"))}')">
+                        <button type="button" class="btn btn-sm btn-danger rounded-pill mt-2 px-3 fw-bold" onclick="selectZoneAndCloseOffcanvas('${escapeHTML(query.replace(/'/g, "\\'"))}')">
                             <i class="fa-solid fa-magnifying-glass me-1"></i>Filtrer directement avec "${escapeHTML(query)}"
                         </button>
                     </div>
@@ -1772,9 +1674,7 @@ value="${escapeHTML(prefilledPhone)}">
                 }).join('');
 
                 return `
-                    <button type="button" class="zone-tile-btn ${isSelected ? 'active-zone' : ''}" onclick="selectZoneAndCloseOffcanvas
-
-('${escapeHTML(item.id.replace(/'/g, "\\'"))}')">
+                    <button type="button" class="zone-tile-btn ${isSelected ? 'active-zone' : ''}" onclick="selectZoneAndCloseOffcanvas('${escapeHTML(item.id.replace(/'/g, "\\'"))}')">
                         <div class="zone-tile-top">
                             <div class="d-flex align-items-start gap-2 min-w-0">
                                 <i class="fa-solid ${iconClass} ${isSelected ? 'text-white' : 'text-danger'} fs-5 mt-1"></i>
@@ -1783,9 +1683,7 @@ value="${escapeHTML(prefilledPhone)}">
                                     <div class="zone-tile-sub">
                                         <span class="sub-tag-dep"><i class="fa-solid fa-circle-dot me-1"></i>Départ: ${item.pickupCount}</span>
                                         <span class="sub-tag-dest"><i class="fa-solid fa-location-dot me-1"></i>Dest: ${item.dropoffCount}</span>
-                                        ${item.matchedCount > 0 ? `<span class="sub-tag-matched"><i class="fa-solid fa-handshake me-1"></i>Trouvés: 
-
-${item.matchedCount}</span>` : ''}
+                                        ${item.matchedCount > 0 ? `<span class="sub-tag-matched"><i class="fa-solid fa-handshake me-1"></i>Trouvés: ${item.matchedCount}</span>` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -2174,17 +2072,13 @@ ${item.matchedCount}</span>` : ''}
             const notes = document.getElementById('rideNotes').value.trim();
 
             if (pickupSelect.value === 'AUTRE' && !pickup) {
-                Swal.fire({ icon: 'warning', title: 'Lieu de départ manquant', text: '3afak kteb smiyat l-blassa (point de départ).', 
-
-confirmButtonColor: '#c84b31' })
+                Swal.fire({ icon: 'warning', title: 'Lieu de départ manquant', text: '3afak kteb smiyat l-blassa (point de départ).', confirmButtonColor: '#c84b31' })
                     .then(() => pickupCustomInput.focus());
                 return;
             }
 
             if (dropoffSelect.value === 'AUTRE' && !dropoff) {
-                Swal.fire({ icon: 'warning', title: 'Destination manquante', text: '3afak kteb smiyat l-blassa (destination).', confirmButtonColor: 
-
-'#c84b31' })
+                Swal.fire({ icon: 'warning', title: 'Destination manquante', text: '3afak kteb smiyat l-blassa (destination).', confirmButtonColor: '#c84b31' })
                     .then(() => dropoffCustomInput.focus());
                 return;
             }
@@ -2264,13 +2158,9 @@ confirmButtonColor: '#c84b31' })
                     icon: 'success',
                     title: 'Talab dialk t-ncher ! 🎉',
                     html: `
-                        <p class="mb-2">Votre trajet <b>${escapeHTML(pickup)}</b> <i class="fa-solid fa-arrow-right mx-1"></i> <b>${escapeHTML
-
-(dropoff)}</b> à <b>${price} DH</b> est en ligne sous votre compte <b>${escapeHTML(currentVisitor.username)}</b>.</p>
+                        <p class="mb-2">Votre trajet <b>${escapeHTML(pickup)}</b> <i class="fa-solid fa-arrow-right mx-1"></i> <b>${escapeHTML(dropoff)}</b> à <b>${price} DH</b> est en ligne sous votre compte <b>${escapeHTML(currentVisitor.username)}</b>.</p>
                         <div class="alert alert-light border small mb-0 text-start">
-                            <i class="fa-solid fa-handshake text-warning me-1"></i> Une fois d'accord avec un chauffeur, cliquez sur <strong>"J'ai 
-
-trouvé"</strong> pour passer la carte en orange et stopper les autres offres.
+                            <i class="fa-solid fa-handshake text-warning me-1"></i> Une fois d'accord avec un chauffeur, cliquez sur <strong>"J'ai trouvé"</strong> pour passer la carte en orange et stopper les autres offres.
                         </div>
                     `,
                     confirmButtonText: 'Voir les offres en direct',
@@ -2359,25 +2249,19 @@ trouvé"</strong> pour passer la carte en orange et stopper les autres offres.
                 const actionsLocked = timeOver || matched;
 
                 const waNumber = formatMoroccanWhatsAppNumber(ride.phone);
-                const defaultMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" 
-
-le ${formatDisplayDate(ride.rideDate)} bin ${ride.timeFrom} o ${ride.timeTo} GMT b ${ride.price} DH (${ride.vehicle}). Wach mtaf9?`;
+                const defaultMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" le ${formatDisplayDate(ride.rideDate)} bin ${ride.timeFrom} o ${ride.timeTo} GMT b ${ride.price} DH (${ride.vehicle}). Wach mtaf9?`;
                 const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(defaultMessage)}`;
 
                 const foundButtonHtml = isOwner
                     ? (matched
                         ? `
-                            <button type="button" class="btn btn-reopen-match d-flex align-items-center justify-content-center gap-1" 
-
-onclick="toggleFoundMatch('${ride.id}', false)" title="Rouvrir aux offres">
+                            <button type="button" class="btn btn-reopen-match d-flex align-items-center justify-content-center gap-1" onclick="toggleFoundMatch('${ride.id}', false)" title="Rouvrir aux offres">
                                 <i class="fa-solid fa-rotate-left"></i>
                                 <span>Rouvrir</span>
                             </button>
                         `
                         : `
-                            <button type="button" class="btn btn-found-match d-flex align-items-center justify-content-center gap-1" 
-
-onclick="toggleFoundMatch('${ride.id}', true)" title="Marquer comme trouvé / accord conclu">
+                            <button type="button" class="btn btn-found-match d-flex align-items-center justify-content-center gap-1" onclick="toggleFoundMatch('${ride.id}', true)" title="Marquer comme trouvé / accord conclu">
                                 <i class="fa-solid fa-handshake"></i>
                                 <span>J'ai trouvé</span>
                             </button>
@@ -2386,9 +2270,7 @@ onclick="toggleFoundMatch('${ride.id}', true)" title="Marquer comme trouvé / ac
 
                 const closeButtonHtml = isOwner
                     ? `
-                        <button type="button" class="btn btn-outline-danger rounded-4 px-3 fw-bold" onclick="closeMyRide('${ride.id}')" 
-
-title="Clôturer ma demande">
+                        <button type="button" class="btn btn-outline-danger rounded-4 px-3 fw-bold" onclick="closeMyRide('${ride.id}')" title="Clôturer ma demande">
                             <i class="fa-solid fa-check-double me-1"></i>
                             <span class="d-none d-sm-inline">Clôturer</span>
                         </button>
@@ -2396,12 +2278,8 @@ title="Clôturer ma demande">
                     : '';
 
                 const waBtnAttrs = actionsLocked
-                    ? `href="javascript:void(0)" tabindex="-1" aria-disabled="true" class="btn btn-whatsapp btn-disabled-locked flex-grow-1 d-flex 
-
-align-items-center justify-content-center gap-2"`
-                    : `href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp flex-grow-1 d-flex align-items-center 
-
-justify-content-center gap-2"`;
+                    ? `href="javascript:void(0)" tabindex="-1" aria-disabled="true" class="btn btn-whatsapp btn-disabled-locked flex-grow-1 d-flex align-items-center justify-content-center gap-2"`
+                    : `href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp flex-grow-1 d-flex align-items-center justify-content-center gap-2"`;
 
                 const counterBtnAttrs = actionsLocked
                     ? `disabled class="btn btn-counter btn-disabled-locked d-flex align-items-center justify-content-center gap-1"`
@@ -2423,12 +2301,8 @@ justify-content-center gap-2"`;
                                         <i class="fa-solid ${getVehicleIcon(ride.vehicle)} me-1"></i>${escapeHTML(ride.vehicle)}
                                     </span>
                                     ${isOwner ? `<span class="owner-badge"><i class="fa-solid fa-user-check me-1"></i>Ma demande</span>` : ''}
-                                    ${matched && !timeOver ? `<span class="matched-status-badge"><i class="fa-solid fa-handshake"></i>J'ai trouvé 
-
-(Accord conclu)</span>` : ''}
-                                    ${timeOver ? `<span class="expired-status-badge"><i class="fa-solid fa-ban"></i>Le temps demandé est 
-
-terminé</span>` : ''}
+                                    ${matched && !timeOver ? `<span class="matched-status-badge"><i class="fa-solid fa-handshake"></i>J'ai trouvé (Accord conclu)</span>` : ''}
+                                    ${timeOver ? `<span class="expired-status-badge"><i class="fa-solid fa-ban"></i>Le temps demandé est terminé</span>` : ''}
                                 </div>
                                 <small class="text-muted d-block mt-1">
                                     <i class="fa-regular fa-clock me-1"></i>${getTimeAgo(ride.createdAt)}
@@ -2451,9 +2325,7 @@ terminé</span>` : ''}
                         ${timeOver ? `
                             <div class="expired-alert-banner">
                                 <i class="fa-solid fa-circle-exclamation me-1"></i>
-                                Le temps demandé est terminé (${escapeHTML(ride.timeTo)} GMT) : les boutons sont désactivés. Suppression automatique 
-
-le jour suivant à 00:00 GMT.
+                                Le temps demandé est terminé (${escapeHTML(ride.timeTo)} GMT) : les boutons sont désactivés. Suppression automatique le jour suivant à 00:00 GMT.
                             </div>
                         ` : ''}
 
@@ -2571,9 +2443,7 @@ le jour suivant à 00:00 GMT.
                         Prix initial du passager : <span class="badge bg-success">${ride.price} DH</span>
                     </p>
                     <label for="swalCounterPrice" class="form-label fw-bold small">Votre proposition en DH :</label>
-                    <input type="number" id="swalCounterPrice" class="form-control text-center fw-bold fs-4" value="${ride.price + 5}" min="5" 
-
-max="3000">
+                    <input type="number" id="swalCounterPrice" class="form-control text-center fw-bold fs-4" value="${ride.price + 5}" min="5" max="3000">
                 `,
                 icon: 'info', showCancelButton: true,
                 confirmButtonColor: '#25D366', cancelButtonColor: '#6c757d',
@@ -2591,11 +2461,7 @@ max="3000">
                 if (result.isConfirmed) {
                     const counterPrice = result.value;
                     const waNumber = formatMoroccanWhatsAppNumber(ride.phone);
-                    const negoMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" 
-
-le ${formatDisplayDate(ride.rideDate)} (bin ${ride.timeFrom} o ${ride.timeTo} GMT). N9der ndik b ${counterPrice} DH f blaset ${ride.price} DH. Wach 
-
-mtaf9?`;
+                    const negoMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" le ${formatDisplayDate(ride.rideDate)} (bin ${ride.timeFrom} o ${ride.timeTo} GMT). N9der ndik b ${counterPrice} DH f blaset ${ride.price} DH. Wach mtaf9?`;
                     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(negoMessage)}`, '_blank', 'noopener,noreferrer');
                 }
             });
