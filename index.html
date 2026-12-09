@@ -38,8 +38,9 @@ rel="stylesheet">
         * { box-sizing: border-box; }
 
         html, body {
-            max-width: 100%;
-            overflow-x: clip;
+            width: 100%;
+            margin: 0;
+            padding: 0;
         }
 
         body {
@@ -120,6 +121,7 @@ rel="stylesheet">
         .mode-btn {
             border-radius: 14px; font-weight: 700; font-size: 0.9rem;
             padding: 10px 14px; border: none; color: var(--kech-muted); background: transparent;
+            cursor: pointer;
         }
 
         .mode-btn.active {
@@ -239,6 +241,7 @@ rel="stylesheet">
             width: 44px; height: 44px; border-radius: 14px; border: none;
             background: #ffffff; color: var(--kech-emerald); font-weight: 800; font-size: 1.1rem;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
         }
 
         .price-input {
@@ -252,6 +255,7 @@ rel="stylesheet">
             color: #ffffff; border: none; border-radius: 16px; padding: 14px 20px;
             font-weight: 800; font-size: 1rem;
             box-shadow: 0 8px 20px rgba(200, 75, 49, 0.3);
+            cursor: pointer;
         }
 
         .btn-submit-kech:hover { color: #ffffff; transform: translateY(-2px); }
@@ -422,33 +426,35 @@ rel="stylesheet">
             color: #ffffff !important; box-shadow: none !important;
         }
 
-        /* Fullscreen Offcanvas fiable et cliquable */
+        /* Offcanvas Plein Ecran : invisible & sans pointer-events quand fermé */
         .kech-fullscreen-ltr-offcanvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100dvh;
-            z-index: 2050;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
             background-color: var(--kech-sand);
             background-image: radial-gradient(#e6dfd5 1px, transparent 1px);
             background-size: 20px 20px;
-            display: none;
+            display: none !important;
+            pointer-events: none !important;
             flex-direction: column;
             opacity: 0;
             transform: translateX(-100%);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            transition: transform 0.3s ease, opacity 0.25s ease;
         }
 
         .kech-fullscreen-ltr-offcanvas.is-visible {
-            display: flex;
+            display: flex !important;
+            z-index: 2050 !important;
         }
 
         .kech-fullscreen-ltr-offcanvas.is-open {
-            opacity: 1;
-            transform: translateX(0);
-            pointer-events: auto;
+            display: flex !important;
+            z-index: 2050 !important;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+            pointer-events: auto !important;
         }
 
         .kech-offcanvas-header {
@@ -467,7 +473,7 @@ rel="stylesheet">
 
         .kech-offcanvas-close-btn {
             position: relative;
-            z-index: 20;
+            z-index: 30;
             width: 40px;
             height: 40px;
             min-width: 40px;
@@ -965,7 +971,9 @@ py-2">
     </main>
 
     <!-- Offcanvas 1 : Page Plein Écran de Démarrage / Présentation -->
-    <div class="kech-fullscreen-ltr-offcanvas" id="welcomeOffcanvas" role="dialog" aria-modal="true" aria-labelledby="welcomeOffcanvasLabel">
+    <div class="kech-fullscreen-ltr-offcanvas is-visible is-open" id="welcomeOffcanvas" role="dialog" aria-modal="true" aria-
+
+labelledby="welcomeOffcanvasLabel">
         <div class="kech-offcanvas-header">
             <div class="d-flex align-items-center gap-2 min-w-0">
                 <div class="brand-icon flex-shrink-0"><i class="fa-solid fa-mosque"></i></div>
@@ -1219,11 +1227,6 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
 
         const offcanvasTimers = {};
 
-        function syncBodyScrollLock() {
-            const anyOpen = document.querySelector('.kech-fullscreen-ltr-offcanvas.is-open');
-            document.body.style.overflow = anyOpen ? 'hidden' : '';
-        }
-
         function openFullscreenOffcanvas(elId) {
             const el = document.getElementById(elId);
             if (!el) return;
@@ -1235,17 +1238,13 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
 
             el.classList.add('is-visible');
             requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    el.classList.add('is-open');
-                    syncBodyScrollLock();
-                });
+                el.classList.add('is-open');
             });
         }
 
         function closeFullscreenOffcanvas(elId, onAfterClose) {
             const el = document.getElementById(elId);
             if (!el) {
-                document.body.style.overflow = '';
                 if (typeof onAfterClose === 'function') onAfterClose();
                 return;
             }
@@ -1256,16 +1255,14 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
             }
 
             el.classList.remove('is-open');
-            document.body.style.overflow = '';
 
             offcanvasTimers[elId] = setTimeout(() => {
                 el.classList.remove('is-visible');
                 offcanvasTimers[elId] = null;
-                syncBodyScrollLock();
                 if (typeof onAfterClose === 'function') {
                     onAfterClose();
                 }
-            }, 330);
+            }, 280);
         }
 
         function normalizeMoroccanPhoneDisplay(rawPhone) {
@@ -1294,7 +1291,10 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
             setupEventListeners();
             fetchRidesFromServer(true);
 
-            openWelcomeOffcanvas();
+            const regBtn = document.getElementById('welcomeRegisterActionBtn');
+            if (regBtn) {
+                regBtn.style.display = currentVisitor ? 'none' : 'inline-flex';
+            }
 
             setInterval(() => {
                 if (!document.hidden) fetchRidesFromServer(false);
