@@ -24,6 +24,8 @@ rel="stylesheet">
             --kech-emerald: #1b6b52;
             --kech-emerald-soft: #eaf5f1;
             --kech-gold: #d9822b;
+            --kech-orange-match: #ea580c;
+            --kech-orange-match-soft: #ffedd5;
             --kech-sand: #f7f4ef;
             --kech-dark: #1f2421;
             --kech-muted: #646e68;
@@ -77,15 +79,34 @@ rel="stylesheet">
 
         .brand-title {
             font-family: 'Cairo', sans-serif;
-            font-weight: 800; font-size: 1.3rem; line-height: 1.1;
+            font-weight: 800; font-size: 1.25rem; line-height: 1.1;
         }
 
-        .brand-subtitle { font-size: 0.72rem; opacity: 0.9; font-weight: 500; }
+        .brand-subtitle { font-size: 0.7rem; opacity: 0.9; font-weight: 500; }
+
+        .visitor-pill {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .visitor-pill:hover {
+            background: #ffffff;
+            color: var(--kech-ochre-dark);
+        }
 
         .live-pill {
             background: rgba(255, 255, 255, 0.18);
             border: 1px solid rgba(255, 255, 255, 0.28);
-            border-radius: 999px; padding: 5px 12px;
+            border-radius: 999px; padding: 5px 11px;
             font-size: 0.78rem; font-weight: 700;
             display: inline-flex; align-items: center; gap: 6px;
         }
@@ -258,6 +279,40 @@ rel="stylesheet">
             border: 2px solid rgba(200, 75, 49, 0.35);
         }
 
+        .ride-card.is-matched {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%) !important;
+            border: 2px solid #f97316 !important;
+            box-shadow: 0 10px 26px rgba(234, 88, 12, 0.18);
+        }
+
+        .ride-card.is-matched .price-badge-card {
+            background: #ea580c !important;
+        }
+
+        .matched-status-badge {
+            background: #ea580c;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+        }
+
+        .matched-alert-banner {
+            background: #fed7aa;
+            color: #7c2d12;
+            border: 1px solid #fb923c;
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
         .ride-card.is-time-over {
             background-color: #fde2e2 !important;
             border: 2px solid #dc2626 !important;
@@ -355,39 +410,45 @@ rel="stylesheet">
 
         .btn-counter:hover:not(:disabled) { background: var(--kech-ochre); color: #ffffff; }
 
+        .btn-found-match {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: #ffffff; border: none; border-radius: 14px;
+            font-weight: 800; font-size: 0.86rem; padding: 10px 13px;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+        }
+
+        .btn-found-match:hover:not(:disabled) { color: #ffffff; transform: translateY(-1px); }
+
+        .btn-reopen-match {
+            background: #ffffff; color: #ea580c;
+            border: 1.5px solid #ea580c; border-radius: 14px;
+            font-weight: 800; font-size: 0.84rem; padding: 9px 12px;
+        }
+
+        .btn-reopen-match:hover:not(:disabled) { background: #ea580c; color: #ffffff; }
+
         .btn-disabled-locked {
-            opacity: 0.5 !important;
-            pointer-events: none !important;
-            cursor: not-allowed !important;
-            background: #9ca3af !important;
-            border-color: #9ca3af !important;
-            color: #ffffff !important;
-            box-shadow: none !important;
+            opacity: 0.5 !important; pointer-events: none !important; cursor: not-allowed !important;
+            background: #9ca3af !important; border-color: #9ca3af !important;
+            color: #ffffff !important; box-shadow: none !important;
         }
 
-        /* Swal2 Fullscreen Zones Popup Styling */
-        .swal2-container.swal2-backdrop-show {
-            z-index: 2000 !important;
+        /* Welcome Modal Styling (Fixed Header + Scrollable Body + Fixed Footer) */
+        .kech-welcome-popup {
+            border-radius: 24px !important;
             padding: 0 !important;
-        }
-
-        .kech-zones-swal-popup {
-            width: 100vw !important;
-            max-width: 100vw !important;
-            height: 100vh !important;
-            height: 100dvh !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            border-radius: 0 !important;
-            background-color: var(--kech-sand) !important;
-            background-image: radial-gradient(#e6dfd5 1px, transparent 1px) !important;
-            background-size: 20px 20px !important;
+            overflow: hidden !important;
+            border: 2px solid rgba(200, 75, 49, 0.25) !important;
+            width: min(94vw, 560px) !important;
+            max-width: min(94vw, 560px) !important;
+            max-height: 90vh !important;
+            max-height: 90dvh !important;
             display: flex !important;
             flex-direction: column !important;
-            overflow: hidden !important;
+            background: #ffffff !important;
         }
 
-        .kech-zones-swal-html {
+        .kech-welcome-html {
             margin: 0 !important;
             padding: 0 !important;
             width: 100% !important;
@@ -398,238 +459,202 @@ rel="stylesheet">
             text-align: left !important;
         }
 
-        .zone-swal-header {
+        .kech-welcome-fixed-header {
             background: linear-gradient(135deg, var(--kech-ochre) 0%, #b53d24 100%);
             color: #ffffff;
-            padding: 14px 18px;
+            padding: 16px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            box-shadow: 0 6px 20px rgba(200, 75, 49, 0.25);
             flex-shrink: 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 4px 16px rgba(200, 75, 49, 0.24);
         }
 
-        .zone-swal-scroll {
+        .kech-welcome-scroll-body {
             flex: 1 1 auto;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            padding: 16px;
+            padding: 16px 18px;
+            background-color: var(--kech-sand);
+            background-image: radial-gradient(#e6dfd5 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        .kech-welcome-fixed-footer {
+            background: rgba(31, 36, 33, 0.97);
+            color: #f3f4f6;
+            border-top: 2px solid var(--kech-ochre);
+            padding: 12px 16px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .kech-welcome-step {
+            background: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 15px;
+            padding: 11px 13px;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            text-align: left;
+            box-shadow: 0 4px 14px rgba(31, 36, 33, 0.04);
+        }
+
+        .kech-welcome-step-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        /* Swal2 Fullscreen Zones Popup Styling */
+        .swal2-container.swal2-backdrop-show {
+            z-index: 2000 !important;
+        }
+
+        .kech-zones-swal-popup {
+            width: 100vw !important; max-width: 100vw !important;
+            height: 100vh !important; height: 100dvh !important;
+            margin: 0 !important; padding: 0 !important; border-radius: 0 !important;
+            background-color: var(--kech-sand) !important;
+            background-image: radial-gradient(#e6dfd5 1px, transparent 1px) !important;
+            background-size: 20px 20px !important;
+            display: flex !important; flex-direction: column !important; overflow: hidden !important;
+        }
+
+        .kech-zones-swal-html {
+            margin: 0 !important; padding: 0 !important; width: 100% !important;
+            flex: 1 1 auto !important; display: flex !important; flex-direction: column !important;
+            overflow: hidden !important; text-align: left !important;
+        }
+
+        .zone-swal-header {
+            background: linear-gradient(135deg, var(--kech-ochre) 0%, #b53d24 100%);
+            color: #ffffff; padding: 14px 18px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            box-shadow: 0 6px 20px rgba(200, 75, 49, 0.25); flex-shrink: 0;
+        }
+
+        .zone-swal-scroll {
+            flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px;
         }
 
         .zone-swal-footer {
-            background: rgba(31, 36, 33, 0.96);
-            color: #f3f4f6;
-            border-top: 2px solid var(--kech-ochre);
-            padding: 10px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            background: rgba(31, 36, 33, 0.96); color: #f3f4f6;
+            border-top: 2px solid var(--kech-ochre); padding: 10px 18px;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
             flex-shrink: 0;
         }
 
         .zone-search-box {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 14px 16px;
+            background: #ffffff; border-radius: 20px; padding: 14px 16px;
             box-shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
             border: 1px solid rgba(31, 36, 33, 0.06);
         }
 
         .direction-toggle-group {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
         }
 
         .dir-pill-btn {
-            border-radius: 12px;
-            padding: 8px 10px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            border: 1.5px solid #e2ddd5;
-            background: #fcfbf9;
-            color: var(--kech-dark);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
+            border-radius: 12px; padding: 8px 10px; font-size: 0.78rem; font-weight: 800;
+            border: 1.5px solid #e2ddd5; background: #fcfbf9; color: var(--kech-dark);
+            cursor: pointer; transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
         }
 
-        .dir-pill-btn.active-dir-all {
-            background: var(--kech-dark);
-            border-color: var(--kech-dark);
-            color: #ffffff;
+        .dir-pill-btn.active-dir-all { background: var(--kech-dark); border-color: var(--kech-dark); color: #ffffff; }
+        .dir-pill-btn.active-dir-pickup { background: var(--kech-ochre); border-color: var(--kech-ochre); color: #ffffff; }
+        .dir-pill-btn.active-dir-dropoff { background: var(--kech-emerald); border-color: var(--kech-emerald); color: #ffffff; }
+
+        .status-filter-pill {
+            border-radius: 12px; padding: 7px 10px; font-size: 0.76rem; font-weight: 800;
+            border: 1.5px solid #e2ddd5; background: #fcfbf9; color: var(--kech-dark);
+            cursor: pointer; transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
         }
 
-        .dir-pill-btn.active-dir-pickup {
-            background: var(--kech-ochre);
-            border-color: var(--kech-ochre);
-            color: #ffffff;
-        }
-
-        .dir-pill-btn.active-dir-dropoff {
-            background: var(--kech-emerald);
-            border-color: var(--kech-emerald);
-            color: #ffffff;
-        }
+        .status-filter-pill.active-status-all { background: #334155; border-color: #334155; color: #ffffff; }
+        .status-filter-pill.active-status-active { background: var(--kech-emerald); border-color: var(--kech-emerald); color: #ffffff; }
+        .status-filter-pill.active-status-matched { background: #ea580c; border-color: #ea580c; color: #ffffff; }
 
         .zone-grid {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 12px;
+            display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px;
         }
 
-        @media (min-width: 576px) {
-            .zone-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (min-width: 992px) {
-            .zone-grid { grid-template-columns: repeat(3, 1fr); }
-        }
+        @media (min-width: 576px) { .zone-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 992px) { .zone-grid { grid-template-columns: repeat(3, 1fr); } }
 
         .zone-tile-btn {
-            background: #ffffff;
-            border: 2px solid #e8e2d8;
-            border-radius: 18px;
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            background: #ffffff; border: 2px solid #e8e2d8; border-radius: 18px;
+            padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+            width: 100%; text-align: left; cursor: pointer; transition: all 0.2s ease;
             box-shadow: 0 5px 16px rgba(31, 36, 33, 0.04);
         }
 
-        .zone-tile-btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--kech-ochre);
-            background: var(--kech-ochre-soft);
-        }
+        .zone-tile-btn:hover { transform: translateY(-2px); border-color: var(--kech-ochre); background: var(--kech-ochre-soft); }
 
         .zone-tile-btn.active-zone {
             border-color: var(--kech-ochre);
             background: linear-gradient(135deg, var(--kech-ochre) 0%, var(--kech-ochre-dark) 100%);
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(200, 75, 49, 0.28);
+            color: #ffffff; box-shadow: 0 8px 20px rgba(200, 75, 49, 0.28);
         }
 
-        .zone-tile-btn.active-zone .zone-tile-sub {
-            color: rgba(255, 255, 255, 0.9);
-        }
+        .zone-tile-btn.active-zone .zone-tile-sub { color: rgba(255, 255, 255, 0.9); }
 
-        .zone-tile-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .zone-tile-name {
-            font-weight: 800;
-            font-size: 0.94rem;
-            line-height: 1.25;
-        }
+        .zone-tile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+        .zone-tile-name { font-weight: 800; font-size: 0.94rem; line-height: 1.25; }
 
         .zone-tile-sub {
-            font-size: 0.72rem;
-            color: var(--kech-muted);
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 4px;
+            font-size: 0.72rem; color: var(--kech-muted); font-weight: 700;
+            display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 4px;
         }
 
-        .sub-tag-dep {
-            color: var(--kech-ochre-dark);
-            background: var(--kech-ochre-soft);
-            padding: 1px 6px;
-            border-radius: 6px;
-        }
-
-        .sub-tag-dest {
-            color: var(--kech-emerald);
-            background: var(--kech-emerald-soft);
-            padding: 1px 6px;
-            border-radius: 6px;
-        }
+        .sub-tag-dep { color: var(--kech-ochre-dark); background: var(--kech-ochre-soft); padding: 1px 6px; border-radius: 6px; }
+        .sub-tag-dest { color: var(--kech-emerald); background: var(--kech-emerald-soft); padding: 1px 6px; border-radius: 6px; }
+        .sub-tag-matched { color: #9a3412; background: #ffedd5; padding: 1px 6px; border-radius: 6px; }
 
         .zone-vehicles-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            width: 100%;
-            padding-top: 8px;
-            border-top: 1px dashed rgba(31, 36, 33, 0.1);
+            display: flex; flex-wrap: wrap; gap: 5px; width: 100%;
+            padding-top: 8px; border-top: 1px dashed rgba(31, 36, 33, 0.1);
         }
 
-        .zone-tile-btn.active-zone .zone-vehicles-row {
-            border-top-color: rgba(255, 255, 255, 0.25);
-        }
+        .zone-tile-btn.active-zone .zone-vehicles-row { border-top-color: rgba(255, 255, 255, 0.25); }
 
         .veh-mini-chip {
-            font-size: 0.69rem;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 8px;
-            background: #f5f3ef;
-            color: #4b5563;
-            border: 1px solid #e6e1d8;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 8px;
+            background: #f5f3ef; color: #4b5563; border: 1px solid #e6e1d8;
+            display: inline-flex; align-items: center; gap: 4px;
         }
 
-        .veh-mini-chip.has-v {
-            background: #eaf5f1;
-            color: #14533e;
-            border-color: rgba(27, 107, 82, 0.28);
-        }
+        .veh-mini-chip.has-v { background: #eaf5f1; color: #14533e; border-color: rgba(27, 107, 82, 0.28); }
 
         .zone-tile-btn.active-zone .sub-tag-dep,
         .zone-tile-btn.active-zone .sub-tag-dest,
+        .zone-tile-btn.active-zone .sub-tag-matched,
         .zone-tile-btn.active-zone .veh-mini-chip {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.2); color: #ffffff; border-color: rgba(255, 255, 255, 0.3);
         }
 
         .zone-count-pill {
-            border-radius: 999px;
-            padding: 5px 11px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 800;
+            white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
         }
 
-        .zone-count-pill.has-rides {
-            background: var(--kech-emerald-soft);
-            color: var(--kech-emerald);
-            border: 1px solid rgba(27, 107, 82, 0.25);
-        }
+        .zone-count-pill.has-rides { background: var(--kech-emerald-soft); color: var(--kech-emerald); border: 1px solid rgba(27, 107, 82, 0.25); }
+        .zone-count-pill.no-rides { background: #f1f3f2; color: #7b857f; border: 1px solid #e2e6e4; }
+        .zone-tile-btn.active-zone .zone-count-pill { background: rgba(255, 255, 255, 0.22); color: #ffffff; border-color: rgba(255, 255, 255, 
 
-        .zone-count-pill.no-rides {
-            background: #f1f3f2;
-            color: #7b857f;
-            border: 1px solid #e2e6e4;
-        }
-
-        .zone-tile-btn.active-zone .zone-count-pill {
-            background: rgba(255, 255, 255, 0.22);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.35);
-        }
+0.35); }
 
         .app-footer {
             position: fixed; bottom: 0; left: 0; right: 0; height: var(--footer-height);
@@ -650,24 +675,36 @@ rel="stylesheet">
 <body>
 
     <header class="app-header d-flex align-items-center">
-        <div class="container d-flex align-items-center justify-content-between">
-            <a href="#" class="brand-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+        <div class="container d-flex align-items-center justify-content-between gap-2">
+            <a href="#" class="brand-logo" onclick="openWelcomeGuideSwal(); return false;" title="Présentation Marrakech Go">
                 <div class="brand-icon"><i class="fa-solid fa-mosque"></i></div>
                 <div>
                     <div class="brand-title">Marrakech Go</div>
-                    <div class="brand-subtitle">Tanaqol & Négociation Directe (GMT)</div>
+                    <div class="brand-subtitle d-none d-sm-block">Tanaqol & Négociation Directe (GMT)</div>
                 </div>
             </a>
 
             <div class="d-flex align-items-center gap-2">
-                <div class="live-pill">
+                <button type="button" class="visitor-pill" id="visitorAuthBtn" onclick="openVisitorAuthSwal()">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span id="visitorAuthLabel">Inscription / Connexion</span>
+                </button>
+
+                <div class="live-pill d-none d-md-inline-flex">
                     <span class="pulse-dot"></span>
                     <span id="activeCountBadge">0</span>
-                    <span class="d-none d-sm-inline">Trajets</span>
+                    <span>Trajets</span>
                 </div>
+
+                <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark" style="width: 32px; height: 32px;" 
+
+onclick="openWelcomeGuideSwal()" title="Guide & Bienvenue">
+                    <i class="fa-solid fa-question text-danger"></i>
+                </button>
+
                 <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3 text-dark" id="refreshFeedBtn" title="Actualiser">
                     <i class="fa-solid fa-rotate text-danger"></i>
-                    <span class="d-none d-md-inline ms-1">Actualiser</span>
+                    <span class="d-none d-lg-inline ms-1">Actualiser</span>
                 </button>
             </div>
         </div>
@@ -690,15 +727,29 @@ rel="stylesheet">
                         <h1 class="h5 fw-bold mb-0 text-dark">
                             <i class="fa-solid fa-route text-danger me-2"></i>Tleb Transport f Kech
                         </h1>
-                        <small class="text-muted">Proposez votre prix et négociez sur WhatsApp (Horaires GMT)</small>
+                        <small class="text-muted">Compte visiteur (Nom + Mot de passe) • Horaires GMT</small>
                     </div>
 
                     <div class="p-3 p-sm-4">
+                        <div id="visitorStatusBanner" class="alert alert-warning border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center 
+
+justify-content-between gap-2" style="font-size: 0.82rem;">
+                            <div>
+                                <i class="fa-solid fa-circle-user me-1"></i>
+                                <strong>Inscription requise</strong> pour publier et gérer vos trajets (sans code secret).
+                            </div>
+                            <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal
+
+('register')">
+                                S'inscrire
+                            </button>
+                        </div>
+
                         <form id="rideRequestForm" novalidate>
                             <div class="row g-2 mb-3">
                                 <div class="col-12 col-sm-6">
                                     <label for="passengerName" class="form-label-kech">
-                                        <span><i class="fa-solid fa-user text-muted me-1"></i> Votre Nom</span>
+                                        <span><i class="fa-solid fa-user text-muted me-1"></i> Nom Visiteur</span>
                                     </label>
                                     <input type="text" class="form-control" id="passengerName" placeholder="Ex: Youssef" required>
                                 </div>
@@ -952,8 +1003,8 @@ py-2">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzADB3hjpmJgm-A370hXgh3r3ltwq-Dd3vYtwxYzXqYT5HeTfw7mk9dBMa_1dshgrcUmA/exec';
-        const MY_RIDES_STORAGE_KEY = 'marrakech_go_my_rides_v1';
+        const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzdwkvpplVUeXxrNPyDo27qEd2YhOCix64FjCoc9QIR-RajZV2Pxnj7bmKMlfMWQp5PnQ/exec';
+        const VISITOR_SESSION_KEY = 'marrakech_go_visitor_v1';
 
         const MARRAKECH_ZONES = [
             "Guéliz (Plaza / Carré Eden)",
@@ -982,19 +1033,41 @@ py-2">
         ];
 
         let rides = [];
-        let myOwnedRides = {};
+        let currentVisitor = null;
         let isSyncing = false;
         let lastRenderSignature = '';
         let selectedZoneFilter = '';
         let zoneDirectionMode = 'ALL';
+        let zoneStatusFilter = 'ALL';
         let modalSearchDraft = '';
 
+        function normalizeMoroccanPhoneDisplay(rawPhone) {
+            let cleaned = String(rawPhone || '').replace(/^'+/, '').replace(/[^\d+]/g, '');
+            if (cleaned.startsWith('+212')) {
+                cleaned = '0' + cleaned.substring(4);
+            } else if (cleaned.startsWith('00212')) {
+                cleaned = '0' + cleaned.substring(5);
+            } else if (cleaned.startsWith('212') && cleaned.length === 12) {
+                cleaned = '0' + cleaned.substring(3);
+            } else if (/^[567]\d{8}$/.test(cleaned)) {
+                cleaned = '0' + cleaned;
+            }
+            return cleaned;
+        }
+
+        function isValidMoroccanPhone(rawPhone) {
+            const normalized = normalizeMoroccanPhoneDisplay(rawPhone);
+            return /^0[567]\d{8}$/.test(normalized);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            loadOwnedRides();
+            loadVisitorSession();
+            updateVisitorUI();
             setDefaultDateAndTimes();
             setupEventListeners();
             fetchRidesFromServer(true);
-            showWelcomeModal();
+
+            setTimeout(() => openWelcomeGuideSwal(), 250);
 
             setInterval(() => {
                 if (!document.hidden) fetchRidesFromServer(false);
@@ -1005,34 +1078,367 @@ py-2">
             }, 15000);
         });
 
-        function showWelcomeModal() {
+        function openWelcomeGuideSwal() {
+            const registerBtnHtml = !currentVisitor
+                ? `<button type="button" class="btn btn-sm fw-bold rounded-pill px-3 py-2 text-white" style="background: linear-gradient(135deg, 
+
+#c84b31 0%, #a33620 100%); border: none;" onclick="Swal.close(); setTimeout(() => openVisitorAuthSwal('register'), 150);">
+                        <i class="fa-solid fa-user-plus me-1"></i>S'inscrire
+                   </button>`
+                : '';
+
             Swal.fire({
-                title: 'Mar7ba bik f Marrakech Go ! 🚕',
+                showConfirmButton: false,
+                showCancelButton: false,
+                showCloseButton: false,
+                allowOutsideClick: true,
+                allowEscapeKey: true,
+                customClass: {
+                    popup: 'kech-welcome-popup',
+                    htmlContainer: 'kech-welcome-html'
+                },
                 html: `
-                    <div class="small" style="text-align: justify;">
-                        <p class="mb-2">
-                            <strong>Marrakech Go</strong> hiya plateforme de transport urbain à Marrakech :
-                        </p>
-                        <ul class="list-unstyled ps-2 mb-3">
-                            <li class="mb-1">- Proposez votre prix</li>
-                            <li class="mb-1">- Publiez votre trajet</li>
-                            <li>- Négociez directement avec le chauffeur sur WhatsApp</li>
-                        </ul>
-                        <p class="mb-3 fw-bold text-success">
-                            <i class="fa-solid fa-car me-1"></i>
-                            <i class="fa-solid fa-motorcycle me-1"></i>
-                            Bon voyage et bonne route à tous nos visiteurs !
-                        </p>
-                        <div class="border-top pt-2 text-center text-muted" style="font-size: 0.78rem;">
-                            Créé par : <strong class="text-dark">M.Seddik Elidrissi</strong>
+                    <div class="kech-welcome-fixed-header">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <div class="brand-icon flex-shrink-0"><i class="fa-solid fa-mosque"></i></div>
+                            <div class="min-w-0">
+                                <div class="fw-bold fs-5 text-truncate" style="font-family: 'Cairo', sans-serif; line-height: 1.15;">Mar7ba bik f 
+
+Marrakech Go</div>
+                                <small class="opacity-90 d-block text-truncate" style="font-size: 0.74rem;">Transport Urbain & Négociation Directe à 
+
+Marrakech</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark flex-shrink-0" style="width: 34px; 
+
+height: 34px;" onclick="Swal.close()" aria-label="Fermer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="kech-welcome-scroll-body">
+                        <div class="alert alert-light border rounded-4 py-2 px-3 mb-3 small shadow-sm">
+                            <strong class="text-danger"><i class="fa-solid fa-circle-info me-1"></i>Ta3rif (Présentation) :</strong>
+                            Marrakech Go permet aux <strong>passagers</strong> de publier leur trajet (départ, destination, horaire GMT et prix 
+
+proposé) et aux <strong>chauffeurs</strong> d'accepter ou négocier directement sur WhatsApp, sans intermédiaire.
+                        </div>
+
+                        <div class="d-flex flex-column gap-2">
+                            <div class="kech-welcome-step">
+                                <div class="kech-welcome-step-icon bg-danger-subtle text-danger">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                                <div class="small">
+                                    <div class="fw-bold text-dark">1. Compte Visiteur simple (Nom + Mot de passe)</div>
+                                    <div class="text-muted">Inscrivez-vous en 10 secondes (0 accepté au début du téléphone et du mot de 
+
+passe).</div>
+                                </div>
+                            </div>
+
+                            <div class="kech-welcome-step">
+                                <div class="kech-welcome-step-icon bg-success-subtle text-success">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div class="small">
+                                    <div class="fw-bold text-dark">2. Négociation directe sur WhatsApp</div>
+                                    <div class="text-muted">Les chauffeurs acceptent votre tarif ou proposent un autre prix en un clic.</div>
+                                </div>
+                            </div>
+
+                            <div class="kech-welcome-step">
+                                <div class="kech-welcome-step-icon" style="background: #ffedd5; color: #ea580c;">
+                                    <i class="fa-solid fa-handshake"></i>
+                                </div>
+                                <div class="small">
+                                    <div class="fw-bold text-dark">3. Bouton "J'ai trouvé"</div>
+                                    <div class="text-muted">Dès que vous trouvez un chauffeur, cliquez sur <strong>J'ai trouvé</strong> pour passer 
+
+votre annonce en orange et stopper les appels.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kech-welcome-fixed-footer">
+                        <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 w-100">
+                            <button type="button" class="btn btn-sm fw-bold rounded-pill px-4 py-2 text-white flex-grow-1" style="background: 
+
+linear-gradient(135deg, #1b6b52 0%, #14533e 100%); border: none;" onclick="Swal.close()">
+                                <i class="fa-solid fa-play me-2"></i>Bismillah — Commencer
+                            </button>
+                            ${registerBtnHtml}
+                        </div>
+                        <div class="text-center border-top border-secondary pt-2" style="font-size: 0.78rem; font-weight: 600;">
+                            <i class="fa-solid fa-code me-1 text-warning"></i>
+                            Marrakech Go &copy; 2026 — Créé par : <span class="footer-author">M.Seddik Elidrissi</span>
+                        </div>
+                    </div>
+                `
+            });
+        }
+
+        function loadVisitorSession() {
+            try {
+                const raw = localStorage.getItem(VISITOR_SESSION_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.username && parsed.password) {
+                        currentVisitor = {
+                            username: String(parsed.username),
+                            password: String(parsed.password),
+                            phone: normalizeMoroccanPhoneDisplay(parsed.phone || '')
+                        };
+                    }
+                }
+            } catch (e) {
+                currentVisitor = null;
+            }
+        }
+
+        function saveVisitorSession(visitorObj) {
+            currentVisitor = {
+                username: String(visitorObj.username),
+                password: String(visitorObj.password),
+                phone: normalizeMoroccanPhoneDisplay(visitorObj.phone || '')
+            };
+            try {
+                localStorage.setItem(VISITOR_SESSION_KEY, JSON.stringify(currentVisitor));
+            } catch (e) {}
+            updateVisitorUI();
+            renderRides(true);
+        }
+
+        function logoutVisitorSession() {
+            currentVisitor = null;
+            try {
+                localStorage.removeItem(VISITOR_SESSION_KEY);
+            } catch (e) {}
+            updateVisitorUI();
+            renderRides(true);
+        }
+
+        function updateVisitorUI() {
+            const labelEl = document.getElementById('visitorAuthLabel');
+            const bannerEl = document.getElementById('visitorStatusBanner');
+            const nameInput = document.getElementById('passengerName');
+            const phoneInput = document.getElementById('passengerPhone');
+
+            if (currentVisitor && currentVisitor.username) {
+                labelEl.textContent = currentVisitor.username;
+                nameInput.value = currentVisitor.username;
+                nameInput.readOnly = true;
+                if (currentVisitor.phone && !phoneInput.value) {
+                    phoneInput.value = normalizeMoroccanPhoneDisplay(currentVisitor.phone);
+                }
+                bannerEl.className = 'alert alert-success border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-
+
+2';
+                bannerEl.style.fontSize = '0.82rem';
+                bannerEl.innerHTML = `
+                    <div>
+                        <i class="fa-solid fa-shield-check me-1"></i>
+                        Connecté : <strong>${escapeHTML(currentVisitor.username)}</strong>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal
+
+('profile')">
+                        Compte
+                    </button>
+                `;
+            } else {
+                labelEl.textContent = 'Inscription / Connexion';
+                nameInput.readOnly = false;
+                bannerEl.className = 'alert alert-warning border-0 rounded-4 py-2 px-3 mb-3 d-flex align-items-center justify-content-between gap-
+
+2';
+                bannerEl.style.fontSize = '0.82rem';
+                bannerEl.innerHTML = `
+                    <div>
+                        <i class="fa-solid fa-circle-user me-1"></i>
+                        <strong>Inscription requise</strong> pour publier et gérer vos trajets (sans code secret).
+                    </div>
+                    <button type="button" class="btn btn-sm btn-dark rounded-pill fw-bold px-2 py-1" onclick="openVisitorAuthSwal('register')">
+                        S'inscrire
+                    </button>
+                `;
+            }
+        }
+
+        function openVisitorAuthSwal(defaultTab = 'register') {
+            if (currentVisitor && defaultTab === 'profile') {
+                Swal.fire({
+                    title: 'Compte Visiteur',
+                    html: `
+                        <div class="text-start small">
+                            <p class="mb-2"><strong>Nom :</strong> ${escapeHTML(currentVisitor.username)}</p>
+                            <p class="mb-3"><strong>WhatsApp :</strong> ${escapeHTML(normalizeMoroccanPhoneDisplay(currentVisitor.phone || '-'))}
+
+</p>
+                            <p class="text-muted mb-0">Vous pouvez gérer vos trajets (J'ai trouvé, Rouvrir, Clôturer) directement avec votre mot de 
+
+passe.</p>
+                        </div>
+                    `,
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#1b6b52',
+                    cancelButtonText: 'Déconnexion',
+                    cancelButtonColor: '#dc2626'
+                }).then((res) => {
+                    if (res.dismiss === Swal.DismissReason.cancel) {
+                        logoutVisitorSession();
+                    }
+                });
+                return;
+            }
+
+            let mode = defaultTab === 'login' ? 'login' : 'register';
+            const prefilledPhone = normalizeMoroccanPhoneDisplay(document.getElementById('passengerPhone')?.value || '');
+
+            Swal.fire({
+                title: mode === 'register' ? 'Inscription Visiteur' : 'Connexion Visiteur',
+                html: `
+                    <div class="text-start">
+                        <div class="btn-group w-100 mb-3" role="group">
+                            <button type="button" id="authTabReg" class="btn btn-sm ${mode === 'register' ? 'btn-danger' : 'btn-outline-secondary'} 
+
+fw-bold" onclick="switchAuthModalTab('register')">
+                                Nouvelle Inscription
+                            </button>
+                            <button type="button" id="authTabLog" class="btn btn-sm ${mode === 'login' ? 'btn-success' : 'btn-outline-secondary'} 
+
+fw-bold" onclick="switchAuthModalTab('login')">
+                                Déjà inscrit (Connexion)
+                            </button>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold mb-1">Votre Nom</label>
+                            <input type="text" id="swalAuthUsername" class="form-control" placeholder="Ex: Youssef" value="${currentVisitor ? 
+
+escapeHTML(currentVisitor.username) : ''}">
+                        </div>
+
+                        <div class="mb-2" id="swalAuthPhoneWrap" style="${mode === 'login' ? 'display:none;' : ''}">
+                            <label class="form-label small fw-bold mb-1">N° WhatsApp (commence par 0)</label>
+                            <input type="tel" inputmode="tel" id="swalAuthPhone" class="form-control" placeholder="Ex: 0661234567" 
+
+value="${escapeHTML(prefilledPhone)}">
+                        </div>
+
+                        <div class="mb-1">
+                            <label class="form-label small fw-bold mb-1">Mot de passe choisi (0 accepté au début)</label>
+                            <input type="password" id="swalAuthPassword" class="form-control" placeholder="Ex: 0123 ou 0000 (min 4 caractères)">
                         </div>
                     </div>
                 `,
-                icon: 'info',
-                confirmButtonText: 'Bismillah, commencer',
-                confirmButtonColor: '#c84b31',
-                allowOutsideClick: true
+                showCancelButton: true,
+                confirmButtonText: mode === 'register' ? 'Créer mon compte' : 'Se connecter',
+                confirmButtonColor: mode === 'register' ? '#c84b31' : '#1b6b52',
+                cancelButtonText: 'Annuler',
+                didOpen: () => {
+                    window.switchAuthModalTab = (nextMode) => {
+                        mode = nextMode;
+                        const regBtn = document.getElementById('authTabReg');
+                        const logBtn = document.getElementById('authTabLog');
+                        const phoneWrap = document.getElementById('swalAuthPhoneWrap');
+                        const confirmBtn = Swal.getConfirmButton();
+
+                        if (nextMode === 'register') {
+                            regBtn.className = 'btn btn-sm btn-danger fw-bold';
+                            logBtn.className = 'btn btn-sm btn-outline-secondary fw-bold';
+                            phoneWrap.style.display = 'block';
+                            confirmBtn.textContent = 'Créer mon compte';
+                            confirmBtn.style.backgroundColor = '#c84b31';
+                        } else {
+                            regBtn.className = 'btn btn-sm btn-outline-secondary fw-bold';
+                            logBtn.className = 'btn btn-sm btn-success fw-bold';
+                            phoneWrap.style.display = 'none';
+                            confirmBtn.textContent = 'Se connecter';
+                            confirmBtn.style.backgroundColor = '#1b6b52';
+                        }
+                    };
+                },
+                preConfirm: async () => {
+                    const username = document.getElementById('swalAuthUsername').value.trim();
+                    const password = String(document.getElementById('swalAuthPassword').value || '');
+                    const rawPhone = (document.getElementById('swalAuthPhone')?.value || '').trim();
+                    const phone = normalizeMoroccanPhoneDisplay(rawPhone);
+
+                    if (username.length < 2) {
+                        Swal.showValidationMessage('Entrez votre nom (au moins 2 caractères)');
+                        return false;
+                    }
+                    if (password.length < 4) {
+                        Swal.showValidationMessage('Entrez un mot de passe (au moins 4 caractères, 0 accepté au début)');
+                        return false;
+                    }
+                    if (mode === 'register' && !isValidMoroccanPhone(phone)) {
+                        Swal.showValidationMessage('Numéro WhatsApp invalide (Ex: 0661234567 ou 0761234567)');
+                        return false;
+                    }
+
+                    if (!API_ENDPOINT || API_ENDPOINT.includes('COLLEZ_VOTRE')) {
+                        return { username, password, phone };
+                    }
+
+                    try {
+                        const res = await sendActionToServer({
+                            action: mode,
+                            username,
+                            password,
+                            phone
+                        });
+                        if (res.status !== 'success') {
+                            Swal.showValidationMessage(res.message || 'Erreur');
+                            return false;
+                        }
+                        return {
+                            username: res.user?.username || username,
+                            password: password,
+                            phone: normalizeMoroccanPhoneDisplay(res.user?.phone || phone)
+                        };
+                    } catch (err) {
+                        Swal.showValidationMessage('Erreur réseau');
+                        return false;
+                    }
+                }
+            }).then((result) => {
+                if (result.isConfirmed && result.value) {
+                    saveVisitorSession(result.value);
+                    const phoneField = document.getElementById('passengerPhone');
+                    if (phoneField && result.value.phone) {
+                        phoneField.value = result.value.phone;
+                    }
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'success',
+                        title: `Mar7ba ${result.value.username} !`,
+                        showConfirmButton: false,
+                        timer: 1800
+                    });
+                }
             });
+        }
+
+        function isRideOwnedByCurrentVisitor(ride) {
+            if (!currentVisitor || !currentVisitor.username) return false;
+            const owner = String(ride.ownerUsername || ride.name || '').trim().toLowerCase();
+            return owner === String(currentVisitor.username).trim().toLowerCase();
+        }
+
+        function isRideMatched(ride) {
+            return Boolean(
+                ride &&
+                (ride.matched === true ||
+                 String(ride.status || '').toUpperCase() === 'MATCHED' ||
+                 String(ride.status || '').toUpperCase() === 'FOUND')
+            );
         }
 
         function openZoneFilterSwal() {
@@ -1052,7 +1458,7 @@ py-2">
                             <div class="brand-icon"><i class="fa-solid fa-map-location-dot"></i></div>
                             <div>
                                 <div class="fw-bold fs-6" style="font-family: 'Cairo', sans-serif;">Choisir un quartier à Marrakech</div>
-                                <small class="opacity-90" style="font-size: 0.73rem;">Départ (Min), Destination (Ila) & Véhicules</small>
+                                <small class="opacity-90" style="font-size: 0.73rem;">Dynamique : Départ, Destination, Accords & Véhicules</small>
                             </div>
                         </div>
                         <button type="button" class="btn btn-sm btn-light rounded-circle fw-bold text-dark" style="width: 34px; height: 34px;" 
@@ -1087,8 +1493,8 @@ title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: 
                                     </button>
                                 </div>
 
-                                <div class="small fw-bold text-muted mb-2">Type de correspondance au clic :</div>
-                                <div class="direction-toggle-group" role="group" aria-label="Type de filtre quartier">
+                                <div class="small fw-bold text-muted mb-2">Type de correspondance :</div>
+                                <div class="direction-toggle-group mb-3" role="group" aria-label="Type de filtre quartier">
                                     <button type="button" class="dir-pill-btn ${zoneDirectionMode === 'ALL' ? 'active-dir-all' : ''}" 
 
 onclick="setSwalZoneDirection('ALL')">
@@ -1106,6 +1512,28 @@ onclick="setSwalZoneDirection('PICKUP')">
 onclick="setSwalZoneDirection('DROPOFF')">
                                         <i class="fa-solid fa-location-dot"></i>
                                         <span>Destination (Ila)</span>
+                                    </button>
+                                </div>
+
+                                <div class="small fw-bold text-muted mb-2">État des trajets (Dynamique) :</div>
+                                <div class="direction-toggle-group" role="group" aria-label="État des trajets">
+                                    <button type="button" class="status-filter-pill ${zoneStatusFilter === 'ALL' ? 'active-status-all' : ''}" 
+
+onclick="setSwalZoneStatus('ALL')">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                        <span>Tous</span>
+                                    </button>
+                                    <button type="button" class="status-filter-pill ${zoneStatusFilter === 'ACTIVE' ? 'active-status-active' : ''}" 
+
+onclick="setSwalZoneStatus('ACTIVE')">
+                                        <i class="fa-solid fa-bolt"></i>
+                                        <span>Actifs (En attente)</span>
+                                    </button>
+                                    <button type="button" class="status-filter-pill ${zoneStatusFilter === 'MATCHED' ? 'active-status-matched' : 
+
+''}" onclick="setSwalZoneStatus('MATCHED')">
+                                        <i class="fa-solid fa-handshake"></i>
+                                        <span>Trouvés (Accord)</span>
                                     </button>
                                 </div>
                             </div>
@@ -1126,7 +1554,7 @@ onclick="setSwalZoneDirection('DROPOFF')">
                     <div class="zone-swal-footer">
                         <small class="fw-semibold">
                             <i class="fa-solid fa-code me-1 text-warning"></i>
-                            Créé par : <span class="footer-author">M.Seddik Elidrissi</span>
+                            Marrakech Go &copy; 2026 — Créé par : <span class="footer-author">M.Seddik Elidrissi</span>
                         </small>
                         <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3 text-dark" onclick="Swal.close()">
                             Fermer
@@ -1160,6 +1588,13 @@ onclick="setSwalZoneDirection('DROPOFF')">
             openZoneFilterSwal();
         }
 
+        function setSwalZoneStatus(statusMode) {
+            zoneStatusFilter = statusMode;
+            updateZoneFilterUI();
+            renderRides(true);
+            openZoneFilterSwal();
+        }
+
         function selectZoneAndCloseSwal(zoneVal) {
             selectedZoneFilter = zoneVal || '';
             updateZoneFilterUI();
@@ -1184,18 +1619,27 @@ onclick="setSwalZoneDirection('DROPOFF')">
             return matchesPickup || matchesDropoff;
         }
 
-        function getZoneStats(zoneId, visibleRides, direction) {
-            const pickupCount = visibleRides.filter(r => rideMatchesZoneByDirection(r, zoneId, 'PICKUP')).length;
-            const dropoffCount = visibleRides.filter(r => rideMatchesZoneByDirection(r, zoneId, 'DROPOFF')).length;
-            const totalCount = visibleRides.filter(r => rideMatchesZoneByDirection(r, zoneId, 'ALL')).length;
+        function rideMatchesStatusFilter(ride, statusMode) {
+            const matched = isRideMatched(ride);
+            if (statusMode === 'MATCHED') return matched;
+            if (statusMode === 'ACTIVE') return !matched;
+            return true;
+        }
 
-            const matchingForDir = visibleRides.filter(r => rideMatchesZoneByDirection(r, zoneId, direction));
+        function getZoneStats(zoneId, visibleRides, direction, statusMode) {
+            const statusRides = visibleRides.filter(r => rideMatchesStatusFilter(r, statusMode));
+            const pickupCount = statusRides.filter(r => rideMatchesZoneByDirection(r, zoneId, 'PICKUP')).length;
+            const dropoffCount = statusRides.filter(r => rideMatchesZoneByDirection(r, zoneId, 'DROPOFF')).length;
+            const totalCount = statusRides.filter(r => rideMatchesZoneByDirection(r, zoneId, 'ALL')).length;
+            const matchedCount = visibleRides.filter(r => rideMatchesZoneByDirection(r, zoneId, 'ALL') && isRideMatched(r)).length;
+
+            const matchingForDir = statusRides.filter(r => rideMatchesZoneByDirection(r, zoneId, direction));
             const vehicleCounts = {};
             VEHICLE_SPECS.forEach(v => {
                 vehicleCounts[v.key] = matchingForDir.filter(r => r.vehicle === v.key).length;
             });
 
-            return { pickupCount, dropoffCount, totalCount, vehicleCounts };
+            return { pickupCount, dropoffCount, totalCount, matchedCount, vehicleCounts };
         }
 
         function renderSwalZoneGrid() {
@@ -1209,13 +1653,13 @@ onclick="setSwalZoneDirection('DROPOFF')">
             const zoneItems = MARRAKECH_ZONES.map(zoneName => ({
                 id: zoneName,
                 label: zoneName,
-                ...getZoneStats(zoneName, visibleRides, zoneDirectionMode)
+                ...getZoneStats(zoneName, visibleRides, zoneDirectionMode, zoneStatusFilter)
             }));
 
             zoneItems.push({
                 id: 'AUTRES_LIEUX',
                 label: 'Autres lieux saisis',
-                ...getZoneStats('AUTRES_LIEUX', visibleRides, zoneDirectionMode)
+                ...getZoneStats('AUTRES_LIEUX', visibleRides, zoneDirectionMode, zoneStatusFilter)
             });
 
             const filteredItems = query
@@ -1228,9 +1672,15 @@ onclick="setSwalZoneDirection('DROPOFF')">
                     ? 'Destination (Ila)'
                     : 'Départ ou Destination';
 
+            const statusLabel = zoneStatusFilter === 'MATCHED'
+                ? 'Trouvés (Accord)'
+                : zoneStatusFilter === 'ACTIVE'
+                    ? 'Actifs'
+                    : 'Tous états';
+
             summaryEl.innerHTML = `<i class="fa-solid fa-layer-group text-danger me-1"></i> ${filteredItems.length} zone${filteredItems.length > 1 ? 
 
-'s' : ''} • Mode : <strong class="text-dark">${modeLabel}</strong>`;
+'s' : ''} • <strong class="text-dark">${modeLabel}</strong> • <span class="text-warning fw-bold">${statusLabel}</span>`;
 
             if (filteredItems.length === 0) {
                 gridEl.innerHTML = `
@@ -1280,6 +1730,9 @@ onclick="setSwalZoneDirection('DROPOFF')">
                                     <div class="zone-tile-sub">
                                         <span class="sub-tag-dep"><i class="fa-solid fa-circle-dot me-1"></i>Départ: ${item.pickupCount}</span>
                                         <span class="sub-tag-dest"><i class="fa-solid fa-location-dot me-1"></i>Dest: ${item.dropoffCount}</span>
+                                        ${item.matchedCount > 0 ? `<span class="sub-tag-matched"><i class="fa-solid fa-handshake me-1"></i>Trouvés: 
+
+${item.matchedCount}</span>` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -1388,29 +1841,6 @@ onclick="setSwalZoneDirection('DROPOFF')">
             }
         }
 
-        function loadOwnedRides() {
-            try {
-                const raw = localStorage.getItem(MY_RIDES_STORAGE_KEY);
-                myOwnedRides = raw ? JSON.parse(raw) : {};
-            } catch (e) {
-                myOwnedRides = {};
-            }
-        }
-
-        function saveOwnedRide(rideId, pinCode) {
-            myOwnedRides[rideId] = String(pinCode);
-            try {
-                localStorage.setItem(MY_RIDES_STORAGE_KEY, JSON.stringify(myOwnedRides));
-            } catch (e) {}
-        }
-
-        function removeOwnedRide(rideId) {
-            delete myOwnedRides[rideId];
-            try {
-                localStorage.setItem(MY_RIDES_STORAGE_KEY, JSON.stringify(myOwnedRides));
-            } catch (e) {}
-        }
-
         async function fetchRidesFromServer(showLoader = false) {
             if (isSyncing) return;
             if (!API_ENDPOINT || API_ENDPOINT.includes('COLLEZ_VOTRE')) {
@@ -1447,10 +1877,14 @@ onclick="setSwalZoneDirection('DROPOFF')">
                             const cleanRide = {
                                 ...r,
                                 id: String(r.id || '').trim(),
+                                ownerUsername: String(r.ownerUsername || r.name || '').trim(),
+                                phone: normalizeMoroccanPhoneDisplay(r.phone),
                                 rideDate: normalizeDateStr(r.rideDate),
                                 timeFrom: `${String(fromP.h).padStart(2, '0')}:${String(fromP.m).padStart(2, '0')}`,
                                 timeTo: `${String(toP.h).padStart(2, '0')}:${String(toP.m).padStart(2, '0')}`,
                                 price: Number(r.price) || 0,
+                                status: String(r.status || 'ACTIVE').trim(),
+                                matched: Boolean(r.matched || String(r.status || '').toUpperCase() === 'MATCHED'),
                                 createdAt: Number(r.createdAt) || Date.now()
                             };
                             const timings = computeRideTimings(cleanRide);
@@ -1461,8 +1895,6 @@ onclick="setSwalZoneDirection('DROPOFF')">
                         .filter(r => r.id && !isPurgeTimeReached(r));
                     renderRides(false);
                     renderSwalZoneGrid();
-                } else {
-                    console.warn('Réponse serveur inattendue:', data);
                 }
             } catch (err) {
                 if (showLoader) {
@@ -1506,7 +1938,8 @@ onclick="setSwalZoneDirection('DROPOFF')">
         }
 
         function formatMoroccanWhatsAppNumber(rawPhone) {
-            let cleaned = String(rawPhone).replace(/[^\d+]/g, '');
+            const normalized = normalizeMoroccanPhoneDisplay(rawPhone);
+            let cleaned = normalized.replace(/[^\d+]/g, '');
             if (cleaned.startsWith('+')) cleaned = cleaned.substring(1);
             if (cleaned.startsWith('00212')) {
                 cleaned = cleaned.substring(2);
@@ -1606,6 +2039,7 @@ onclick="setSwalZoneDirection('DROPOFF')">
 
             document.getElementById('clearZoneFilterBtn').addEventListener('click', () => {
                 selectedZoneFilter = '';
+                zoneStatusFilter = 'ALL';
                 updateZoneFilterUI();
                 renderRides(true);
             });
@@ -1617,33 +2051,59 @@ onclick="setSwalZoneDirection('DROPOFF')">
             const chipRowEl = document.getElementById('activeZoneChipRow');
             const chipTextEl = document.getElementById('activeZoneChipText');
 
-            if (!selectedZoneFilter) {
+            const statusSuffix = zoneStatusFilter === 'MATCHED'
+                ? ' • Trouvés'
+                : zoneStatusFilter === 'ACTIVE'
+                    ? ' • Actifs'
+                    : '';
+
+            if (!selectedZoneFilter && zoneStatusFilter === 'ALL') {
                 btnEl.classList.remove('has-filter');
                 labelEl.textContent = 'Filtrer par quartier...';
                 chipRowEl.classList.add('d-none');
                 chipTextEl.textContent = '';
             } else {
-                const displayLabel = selectedZoneFilter === 'AUTRES_LIEUX'
-                    ? 'Autres lieux saisis'
-                    : selectedZoneFilter;
-                const dirSuffix = zoneDirectionMode === 'PICKUP'
-                    ? ' (Départ)'
-                    : zoneDirectionMode === 'DROPOFF'
-                        ? ' (Destination)'
-                        : ' (Départ ou Dest.)';
+                const displayLabel = !selectedZoneFilter
+                    ? 'Tous les quartiers'
+                    : selectedZoneFilter === 'AUTRES_LIEUX'
+                        ? 'Autres lieux saisis'
+                        : selectedZoneFilter;
+                const dirSuffix = selectedZoneFilter
+                    ? (zoneDirectionMode === 'PICKUP'
+                        ? ' (Départ)'
+                        : zoneDirectionMode === 'DROPOFF'
+                            ? ' (Destination)'
+                            : ' (Départ ou Dest.)')
+                    : '';
 
                 btnEl.classList.add('has-filter');
-                labelEl.textContent = `${displayLabel}${dirSuffix}`;
+                labelEl.textContent = `${displayLabel}${dirSuffix}${statusSuffix}`;
                 chipRowEl.classList.remove('d-none');
-                chipTextEl.textContent = `${displayLabel}${dirSuffix}`;
+                chipTextEl.textContent = `${displayLabel}${dirSuffix}${statusSuffix}`;
             }
         }
 
         async function handleFormSubmit(e) {
             e.preventDefault();
 
-            const name = document.getElementById('passengerName').value.trim();
-            const phone = document.getElementById('passengerPhone').value.trim();
+            if (!currentVisitor || !currentVisitor.username || !currentVisitor.password) {
+                const resAuth = await Swal.fire({
+                    icon: 'info',
+                    title: 'Inscription Visiteur',
+                    text: 'Inscrivez-vous avec votre nom et mot de passe pour publier votre demande (sans code secret).',
+                    confirmButtonText: 'S\'inscrire / Se connecter',
+                    confirmButtonColor: '#c84b31',
+                    showCancelButton: true,
+                    cancelButtonText: 'Annuler'
+                });
+                if (resAuth.isConfirmed) {
+                    openVisitorAuthSwal('register');
+                }
+                return;
+            }
+
+            const name = (document.getElementById('passengerName').value.trim() || currentVisitor.username);
+            const phone = normalizeMoroccanPhoneDisplay(document.getElementById('passengerPhone').value.trim());
 
             const pickupSelect = document.getElementById('pickupSelect');
             const pickupCustomInput = document.getElementById('pickupCustomInput');
@@ -1676,10 +2136,10 @@ confirmButtonColor: '#c84b31' })
                 return;
             }
 
-            if (!name || !phone || !pickup || !dropoff || !rideDate || !timeFrom || !timeTo || isNaN(price) || price < 5) {
+            if (!name || !isValidMoroccanPhone(phone) || !pickup || !dropoff || !rideDate || !timeFrom || !timeTo || isNaN(price) || price < 5) {
                 Swal.fire({
                     icon: 'warning', title: 'Informations manquantes',
-                    text: '3afak 3emmer kamel les champs (Nom, WhatsApp, Min, Ila, Date, Heure et Prix >= 5 DH).',
+                    text: '3afak 3emmer kamel les champs (WhatsApp valide ex: 0661234567, Min, Ila, Date, Heure et Prix >= 5 DH).',
                     confirmButtonColor: '#c84b31'
                 });
                 return;
@@ -1691,12 +2151,12 @@ confirmButtonColor: '#c84b31' })
             submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Publication en cours...';
 
             const rideId = 'kech-' + Date.now();
-            const pinCode = String(Math.floor(1000 + Math.random() * 9000));
             const createdAt = Date.now();
 
             const newRide = {
                 id: rideId,
-                name,
+                ownerUsername: currentVisitor.username,
+                name: currentVisitor.username,
                 phone,
                 pickup,
                 dropoff,
@@ -1706,7 +2166,8 @@ confirmButtonColor: '#c84b31' })
                 vehicle,
                 price,
                 notes,
-                pin: pinCode,
+                status: 'ACTIVE',
+                matched: false,
                 createdAt
             };
             const timings = computeRideTimings(newRide);
@@ -1714,18 +2175,23 @@ confirmButtonColor: '#c84b31' })
             newRide.purgeAt = timings.purgeAt;
 
             try {
-                const res = await sendActionToServer({ action: 'create', ride: newRide });
+                const res = await sendActionToServer({
+                    action: 'create',
+                    username: currentVisitor.username,
+                    password: String(currentVisitor.password),
+                    ride: newRide
+                });
                 if (res.status !== 'success') throw new Error(res.message || 'Erreur serveur');
 
-                saveOwnedRide(rideId, pinCode);
                 rides.unshift(newRide);
 
                 const vehicleFilterEl = document.getElementById('vehicleFilterSelect');
                 if (vehicleFilterEl.value !== 'ALL' && vehicleFilterEl.value !== vehicle) {
                     vehicleFilterEl.value = 'ALL';
                 }
-                if (selectedZoneFilter) {
+                if (selectedZoneFilter || zoneStatusFilter !== 'ALL') {
                     selectedZoneFilter = '';
+                    zoneStatusFilter = 'ALL';
                     updateZoneFilterUI();
                 }
                 renderRides(true);
@@ -1747,17 +2213,11 @@ confirmButtonColor: '#c84b31' })
                     html: `
                         <p class="mb-2">Votre trajet <b>${escapeHTML(pickup)}</b> <i class="fa-solid fa-arrow-right mx-1"></i> <b>${escapeHTML
 
-(dropoff)}</b> à <b>${price} DH</b> est en ligne.</p>
+(dropoff)}</b> à <b>${price} DH</b> est en ligne sous votre compte <b>${escapeHTML(currentVisitor.username)}</b>.</p>
                         <div class="alert alert-light border small mb-0 text-start">
-                            <div class="mb-1"><i class="fa-solid fa-calendar-day text-primary me-1"></i> Date : <strong>${escapeHTML
+                            <i class="fa-solid fa-handshake text-warning me-1"></i> Une fois d'accord avec un chauffeur, cliquez sur <strong>"J'ai 
 
-(formatDisplayDate(rideDate))}</strong></div>
-                            <div class="mb-1"><i class="fa-solid fa-key text-warning me-1"></i> Code secret de clôture : <strong class="text-dark">
-
-${pinCode}</strong></div>
-                            <div><i class="fa-regular fa-clock text-danger me-1"></i> Après <strong>${escapeHTML(timeTo)} GMT</strong> : fond rouge 
-
-+ boutons désactivés. Suppression auto le lendemain à <strong>00:00 GMT</strong>.</div>
+trouvé"</strong> pour passer la carte en orange et stopper les autres offres.
                         </div>
                     `,
                     confirmButtonText: 'Voir les offres en direct',
@@ -1768,7 +2228,7 @@ ${pinCode}</strong></div>
             } catch (err) {
                 Swal.fire({
                     icon: 'error', title: 'Erreur de publication',
-                    text: 'Impossible de publier votre demande pour le moment. Réessayez.',
+                    text: err.message || 'Impossible de publier votre demande pour le moment.',
                     confirmButtonColor: '#c84b31'
                 });
             } finally {
@@ -1787,13 +2247,15 @@ ${pinCode}</strong></div>
             const vehicleFilter = document.getElementById('vehicleFilterSelect').value;
 
             const visibleRides = rides.filter(r => !isPurgeTimeReached(r));
-            document.getElementById('activeCountBadge').textContent = visibleRides.length;
+            const activeBadge = document.getElementById('activeCountBadge');
+            if (activeBadge) activeBadge.textContent = visibleRides.length;
             document.getElementById('tabDriverCount').textContent = visibleRides.length;
 
             const filtered = visibleRides.filter(ride => {
                 const matchesZone = matchesSelectedZone(ride, selectedZoneFilter);
                 const matchesVehicle = vehicleFilter === 'ALL' || ride.vehicle === vehicleFilter;
-                return matchesZone && matchesVehicle;
+                const matchesStatus = rideMatchesStatusFilter(ride, zoneStatusFilter);
+                return matchesZone && matchesVehicle && matchesStatus;
             });
 
             document.getElementById('filteredCountText').textContent =
@@ -1802,7 +2264,9 @@ ${pinCode}</strong></div>
             const nextSignature = JSON.stringify({
                 z: selectedZoneFilter,
                 dir: zoneDirectionMode,
+                st: zoneStatusFilter,
                 v: vehicleFilter,
+                u: currentVisitor ? currentVisitor.username : '',
                 items: filtered.map(r => ({
                     id: r.id,
                     price: r.price,
@@ -1813,7 +2277,8 @@ ${pinCode}</strong></div>
                     timeTo: r.timeTo,
                     vehicle: r.vehicle,
                     notes: r.notes || '',
-                    isOwner: Object.prototype.hasOwnProperty.call(myOwnedRides, r.id),
+                    matched: isRideMatched(r),
+                    isOwner: isRideOwnedByCurrentVisitor(r),
                     timeOver: isTimeEnded(r)
                 }))
             });
@@ -1835,14 +2300,36 @@ ${pinCode}</strong></div>
             }
 
             container.innerHTML = filtered.map(ride => {
-                const isOwner = Object.prototype.hasOwnProperty.call(myOwnedRides, ride.id);
+                const isOwner = isRideOwnedByCurrentVisitor(ride);
+                const matched = isRideMatched(ride);
                 const timeOver = isTimeEnded(ride);
+                const actionsLocked = timeOver || matched;
 
                 const waNumber = formatMoroccanWhatsAppNumber(ride.phone);
                 const defaultMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" 
 
 le ${formatDisplayDate(ride.rideDate)} bin ${ride.timeFrom} o ${ride.timeTo} GMT b ${ride.price} DH (${ride.vehicle}). Wach mtaf9?`;
                 const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(defaultMessage)}`;
+
+                const foundButtonHtml = isOwner
+                    ? (matched
+                        ? `
+                            <button type="button" class="btn btn-reopen-match d-flex align-items-center justify-content-center gap-1" 
+
+onclick="toggleFoundMatch('${ride.id}', false)" title="Rouvrir aux offres">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Rouvrir</span>
+                            </button>
+                        `
+                        : `
+                            <button type="button" class="btn btn-found-match d-flex align-items-center justify-content-center gap-1" 
+
+onclick="toggleFoundMatch('${ride.id}', true)" title="Marquer comme trouvé / accord conclu">
+                                <i class="fa-solid fa-handshake"></i>
+                                <span>J'ai trouvé</span>
+                            </button>
+                        `)
+                    : '';
 
                 const closeButtonHtml = isOwner
                     ? `
@@ -1855,7 +2342,7 @@ title="Clôturer ma demande">
                     `
                     : '';
 
-                const waBtnAttrs = timeOver
+                const waBtnAttrs = actionsLocked
                     ? `href="javascript:void(0)" tabindex="-1" aria-disabled="true" class="btn btn-whatsapp btn-disabled-locked flex-grow-1 d-flex 
 
 align-items-center justify-content-center gap-2"`
@@ -1863,12 +2350,18 @@ align-items-center justify-content-center gap-2"`
 
 justify-content-center gap-2"`;
 
-                const counterBtnAttrs = timeOver
+                const counterBtnAttrs = actionsLocked
                     ? `disabled class="btn btn-counter btn-disabled-locked d-flex align-items-center justify-content-center gap-1"`
                     : `class="btn btn-counter d-flex align-items-center justify-content-center gap-1" onclick="openCounterOffer('${ride.id}')"`;
 
+                const cardStateClasses = [
+                    'ride-card',
+                    isOwner ? 'is-mine' : '',
+                    timeOver ? 'is-time-over' : (matched ? 'is-matched' : '')
+                ].filter(Boolean).join(' ');
+
                 return `
-                    <article class="ride-card ${isOwner ? 'is-mine' : ''} ${timeOver ? 'is-time-over' : ''}">
+                    <article class="${cardStateClasses}">
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -1877,6 +2370,9 @@ justify-content-center gap-2"`;
                                         <i class="fa-solid ${getVehicleIcon(ride.vehicle)} me-1"></i>${escapeHTML(ride.vehicle)}
                                     </span>
                                     ${isOwner ? `<span class="owner-badge"><i class="fa-solid fa-user-check me-1"></i>Ma demande</span>` : ''}
+                                    ${matched && !timeOver ? `<span class="matched-status-badge"><i class="fa-solid fa-handshake"></i>J'ai trouvé 
+
+(Accord conclu)</span>` : ''}
                                     ${timeOver ? `<span class="expired-status-badge"><i class="fa-solid fa-ban"></i>Le temps demandé est 
 
 terminé</span>` : ''}
@@ -1891,6 +2387,13 @@ terminé</span>` : ''}
                                 <small class="text-muted" style="font-size: 0.7rem;">Prix proposé</small>
                             </div>
                         </div>
+
+                        ${matched && !timeOver ? `
+                            <div class="matched-alert-banner">
+                                <i class="fa-solid fa-circle-check me-1"></i>
+                                Accord conclu ("J'ai trouvé") : les nouvelles propositions/offres sont fermées pour ce trajet.
+                            </div>
+                        ` : ''}
 
                         ${timeOver ? `
                             <div class="expired-alert-banner">
@@ -1944,6 +2447,7 @@ le jour suivant à 00:00 GMT.
                                 <span>Négocier prix</span>
                             </button>
 
+                            ${foundButtonHtml}
                             ${closeButtonHtml}
                         </div>
                     </article>
@@ -1951,9 +2455,60 @@ le jour suivant à 00:00 GMT.
             }).join('');
         }
 
+        async function toggleFoundMatch(rideId, markAsFound) {
+            if (!currentVisitor || !currentVisitor.username || !currentVisitor.password) {
+                openVisitorAuthSwal('login');
+                return;
+            }
+
+            const ride = rides.find(r => r.id === rideId);
+            if (!ride || !isRideOwnedByCurrentVisitor(ride)) return;
+
+            const confirmRes = await Swal.fire({
+                title: markAsFound ? 'Confirmer : J\'ai trouvé ?' : 'Rouvrir aux offres ?',
+                text: markAsFound
+                    ? 'La carte passera en orange et les autres chauffeurs ne pourront plus envoyer d\'offres.'
+                    : 'La carte redeviendra active pour recevoir des offres.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: markAsFound ? '#ea580c' : '#1b6b52',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: markAsFound ? 'Oui, J\'ai trouvé' : 'Oui, rouvrir',
+                cancelButtonText: 'Annuler'
+            });
+
+            if (!confirmRes.isConfirmed) return;
+
+            const nextStatus = markAsFound ? 'MATCHED' : 'ACTIVE';
+            ride.status = nextStatus;
+            ride.matched = markAsFound;
+            renderRides(true);
+
+            try {
+                if (API_ENDPOINT && !API_ENDPOINT.includes('COLLEZ_VOTRE')) {
+                    const res = await sendActionToServer({
+                        action: 'updateStatus',
+                        username: currentVisitor.username,
+                        password: String(currentVisitor.password),
+                        id: rideId,
+                        status: nextStatus,
+                        matched: markAsFound
+                    });
+                    if (res.status !== 'success') throw new Error(res.message);
+                }
+                Swal.fire({
+                    toast: true, position: 'top-end', icon: 'success',
+                    title: markAsFound ? 'Trajet marqué "J\'ai trouvé" (Orange)' : 'Trajet rouvert aux offres',
+                    showConfirmButton: false, timer: 1800
+                });
+            } catch (err) {
+                Swal.fire('Erreur', err.message || 'Impossible de mettre à jour le statut.', 'error');
+            }
+        }
+
         function openCounterOffer(rideId) {
             const ride = rides.find(r => r.id === rideId);
-            if (!ride || isTimeEnded(ride)) return;
+            if (!ride || isTimeEnded(ride) || isRideMatched(ride)) return;
 
             Swal.fire({
                 title: 'Négocier le tarif (Contre-offre)',
@@ -1994,9 +2549,8 @@ mtaf9?`;
         }
 
         function closeMyRide(rideId) {
-            const savedPin = myOwnedRides[rideId];
-            if (!savedPin) {
-                Swal.fire('Action non autorisée', 'Seul le passager qui a publié ce trajet peut le clôturer.', 'error');
+            if (!currentVisitor || !currentVisitor.username || !currentVisitor.password) {
+                openVisitorAuthSwal('login');
                 return;
             }
 
@@ -2012,10 +2566,14 @@ mtaf9?`;
             }).then(async (result) => {
                 if (result.isConfirmed) {
                     try {
-                        const res = await sendActionToServer({ action: 'delete', id: rideId, pin: savedPin });
+                        const res = await sendActionToServer({
+                            action: 'delete',
+                            username: currentVisitor.username,
+                            password: String(currentVisitor.password),
+                            id: rideId
+                        });
                         if (res.status !== 'success') throw new Error(res.message || 'Erreur');
 
-                        removeOwnedRide(rideId);
                         rides = rides.filter(r => r.id !== rideId);
                         renderRides(true);
 
@@ -2025,7 +2583,7 @@ mtaf9?`;
                             showConfirmButton: false, timer: 1800
                         });
                     } catch (err) {
-                        Swal.fire('Erreur', 'Impossible de clôturer le trajet pour le moment.', 'error');
+                        Swal.fire('Erreur', err.message || 'Impossible de clôturer le trajet.', 'error');
                     }
                 }
             });
