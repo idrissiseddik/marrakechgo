@@ -7,7 +7,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" 
+
+rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
@@ -216,8 +218,8 @@
             background: #ffffff; border-radius: 20px;
             border: 1px solid rgba(31, 36, 33, 0.07);
             box-shadow: 0 8px 24px rgba(31, 36, 33, 0.045);
-            padding: 18px; animation: slideUpFade 0.35s ease forwards;
-            transition: background-color 0.25s ease, border-color 0.25s ease;
+            padding: 18px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .ride-card.is-mine {
@@ -225,29 +227,36 @@
         }
 
         .ride-card.is-time-over {
-            background-color: #fde8e8 !important;
+            background-color: #fde2e2 !important;
             border: 2px solid #dc2626 !important;
-            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.14);
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.16);
         }
 
         .ride-card.is-time-over .price-badge-card {
             background: #b91c1c !important;
         }
 
+        .expired-status-badge {
+            background: #dc2626;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
         .expired-alert-banner {
-            background: #fee2e2;
-            color: #991b1b;
-            border: 1px solid #fca5a5;
+            background: #fecaca;
+            color: #7f1d1d;
+            border: 1px solid #f87171;
             border-radius: 12px;
             padding: 8px 12px;
             font-size: 0.8rem;
             font-weight: 700;
             margin-top: 10px;
-        }
-
-        @keyframes slideUpFade {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .price-badge-card {
@@ -348,7 +357,7 @@
                 <div class="brand-icon"><i class="fa-solid fa-mosque"></i></div>
                 <div>
                     <div class="brand-title">Marrakech Go</div>
-                    <div class="brand-subtitle">Tanaqol & Négociation Directe</div>
+                    <div class="brand-subtitle">Tanaqol & Négociation Directe (GMT)</div>
                 </div>
             </a>
 
@@ -383,7 +392,7 @@
                         <h1 class="h5 fw-bold mb-0 text-dark">
                             <i class="fa-solid fa-route text-danger me-2"></i>Tleb Transport f Kech
                         </h1>
-                        <small class="text-muted">Proposez votre prix et négociez sur WhatsApp</small>
+                        <small class="text-muted">Proposez votre prix et négociez sur WhatsApp (Horaires GMT)</small>
                     </div>
 
                     <div class="p-3 p-sm-4">
@@ -429,14 +438,18 @@
                                         <option value="Tamansourt">Tamansourt</option>
                                         <option value="AUTRE" class="fw-bold text-danger">➕ Autre (Saisir un lieu...)</option>
                                     </select>
-                                    <button class="btn btn-outline-secondary" type="button" id="swapLocationsBtn" title="Inverser" style="border-radius: 0 14px 14px 0; border-color: #e2ddd5;">
+                                    <button class="btn btn-outline-secondary" type="button" id="swapLocationsBtn" title="Inverser" style="border-
+
+radius: 0 14px 14px 0; border-color: #e2ddd5;">
                                         <i class="fa-solid fa-arrows-up-down"></i>
                                     </button>
                                 </div>
                                 <div id="pickupCustomWrapper" class="mt-2 d-none">
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="fa-solid fa-pen-to-square text-danger"></i></span>
-                                        <input type="text" class="form-control" id="pickupCustomInput" placeholder="Saisir le quartier ou l'adresse de départ...">
+                                        <input type="text" class="form-control" id="pickupCustomInput" placeholder="Saisir le quartier ou l'adresse 
+
+de départ...">
                                     </div>
                                 </div>
                             </div>
@@ -469,14 +482,16 @@
                                 <div id="dropoffCustomWrapper" class="mt-2 d-none">
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="fa-solid fa-pen-to-square text-success"></i></span>
-                                        <input type="text" class="form-control" id="dropoffCustomInput" placeholder="Saisir le quartier ou l'adresse de destination...">
+                                        <input type="text" class="form-control" id="dropoffCustomInput" placeholder="Saisir le quartier ou l'adresse 
+
+de destination...">
                                     </div>
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="rideDate" class="form-label-kech">
-                                    <span><i class="fa-regular fa-calendar-days text-primary me-1"></i> Date du trajet</span>
+                                    <span><i class="fa-regular fa-calendar-days text-primary me-1"></i> Date du trajet (GMT)</span>
                                     <span class="darija-tag">Nharech?</span>
                                 </label>
                                 <input type="date" class="form-control" id="rideDate" required>
@@ -484,11 +499,13 @@
 
                             <div class="mb-3">
                                 <div class="form-label-kech">
-                                    <span><i class="fa-regular fa-clock text-warning me-1"></i> Créneau horaire</span>
+                                    <span><i class="fa-regular fa-clock text-warning me-1"></i> Créneau horaire (GMT)</span>
                                     <div>
                                         <span class="darija-tag me-1">Bin / O</span>
-                                        <button type="button" class="btn btn-xs btn-outline-dark py-0 px-2 rounded-pill" id="nowTimeBtn" style="font-size: 0.72rem; font-weight: 700;">
-                                            Daba (Maintenant)
+                                        <button type="button" class="btn btn-xs btn-outline-dark py-0 px-2 rounded-pill" id="nowTimeBtn" 
+
+style="font-size: 0.72rem; font-weight: 700;">
+                                            Daba GMT (+30m)
                                         </button>
                                     </div>
                                 </div>
@@ -549,7 +566,9 @@
                                 <div class="d-flex align-items-center gap-2">
                                     <button type="button" class="price-step-btn" id="decreasePriceBtn">-5</button>
                                     <div class="input-group">
-                                        <input type="number" class="form-control price-input" id="proposedPrice" value="25" min="5" max="2000" step="1" required>
+                                        <input type="number" class="form-control price-input" id="proposedPrice" value="25" min="5" max="2000" 
+
+step="1" required>
                                         <span class="input-group-text bg-white text-success fw-bold">DH</span>
                                     </div>
                                     <button type="button" class="price-step-btn" id="increasePriceBtn">+5</button>
@@ -557,7 +576,9 @@
                             </div>
 
                             <div class="mb-3">
-                                <input type="text" class="form-control form-control-sm" id="rideNotes" placeholder="Note optionnelle (Ex: 2 valises, 3 personnes...)">
+                                <input type="text" class="form-control form-control-sm" id="rideNotes" placeholder="Note optionnelle (Ex: 2 valises, 
+
+3 personnes...)">
                             </div>
 
                             <button type="submit" class="btn btn-submit-kech w-100 d-flex align-items-center justify-content-center gap-2">
@@ -585,7 +606,9 @@
                         <div class="col-12 col-sm-7">
                             <div class="input-group">
                                 <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
-                                <input type="text" class="form-control border-start-0 ps-0" id="searchFilterInput" placeholder="Filtrer par quartier (Guéliz, M'hamid...)">
+                                <input type="text" class="form-control border-start-0 ps-0" id="searchFilterInput" placeholder="Filtrer par quartier 
+
+(Guéliz, M'hamid...)">
                             </div>
                         </div>
                         <div class="col-12 col-sm-5">
@@ -616,13 +639,13 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzqxcr9ImKpD8hGVATOmEsvjuYqPArA-2eoKmx7_Y8qtR_-0B9RAvzt-_RkmQsQSa45/exec';
+        const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzADB3hjpmJgm-A370hXgh3r3ltwq-Dd3vYtwxYzXqYT5HeTfw7mk9dBMa_1dshgrcUmA/exec';
         const MY_RIDES_STORAGE_KEY = 'marrakech_go_my_rides_v1';
-        const GRACE_MINUTES_AFTER_END = 30;
 
         let rides = [];
         let myOwnedRides = {};
         let isSyncing = false;
+        let lastRenderSignature = '';
 
         document.addEventListener('DOMContentLoaded', () => {
             loadOwnedRides();
@@ -636,15 +659,19 @@
 
             setInterval(() => {
                 syncRideStatesByTime();
-            }, 5000);
+            }, 15000);
         });
+
+        function formatUtcDateParts(y, mZeroIndexed, d) {
+            const year = String(y).padStart(4, '0');
+            const month = String(mZeroIndexed + 1).padStart(2, '0');
+            const day = String(d).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
 
         function getTodayDateString() {
             const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            return formatUtcDateParts(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
         }
 
         function normalizeDateStr(val) {
@@ -653,10 +680,7 @@
             if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
             const d = new Date(s);
             if (!isNaN(d.getTime())) {
-                const y = d.getFullYear();
-                const m = String(d.getMonth() + 1).padStart(2, '0');
-                const day = String(d.getDate()).padStart(2, '0');
-                return `${y}-${m}-${day}`;
+                return formatUtcDateParts(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
             }
             return getTodayDateString();
         }
@@ -670,7 +694,7 @@
             }
             const d = new Date(s);
             if (!isNaN(d.getTime())) {
-                return { h: d.getHours(), m: d.getMinutes() };
+                return { h: d.getUTCHours(), m: d.getUTCMinutes() };
             }
             return { h: fallbackHour, m: fallbackMin };
         }
@@ -680,27 +704,29 @@
             const parts = clean.split('-');
             if (parts.length !== 3) return clean;
             const todayStr = getTodayDateString();
-            if (clean === todayStr) return `Aujourd'hui (${parts[2]}/${parts[1]}/${parts[0]})`;
-            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            if (clean === todayStr) return `Aujourd'hui GMT (${parts[2]}/${parts[1]}/${parts[0]})`;
+            return `${parts[2]}/${parts[1]}/${parts[0]} (GMT)`;
         }
 
         function computeRideTimings(ride) {
             const cleanDate = normalizeDateStr(ride.rideDate);
             const [y, m, d] = cleanDate.split('-').map(Number);
-            const baseDate = new Date(y, m - 1, d, 0, 0, 0, 0);
 
             const fromParts = normalizeTimeParts(ride.timeFrom, 0, 0);
             const toParts = normalizeTimeParts(ride.timeTo, 23, 59);
 
-            const endDate = new Date(baseDate.getTime());
-            endDate.setHours(toParts.h, toParts.m, 0, 0);
-
-            if (toParts.h < fromParts.h) {
-                endDate.setDate(endDate.getDate() + 1);
+            let endYear = y;
+            let endMonth = m - 1;
+            let endDay = d;
+            if (toParts.h < fromParts.h || (toParts.h === fromParts.h && toParts.m < fromParts.m)) {
+                const nextDayUtc = new Date(Date.UTC(y, m - 1, d + 1, 0, 0, 0, 0));
+                endYear = nextDayUtc.getUTCFullYear();
+                endMonth = nextDayUtc.getUTCMonth();
+                endDay = nextDayUtc.getUTCDate();
             }
+            const endAt = Date.UTC(endYear, endMonth, endDay, toParts.h, toParts.m, 0, 0);
+            const purgeAt = Date.UTC(y, m - 1, d + 1, 0, 0, 0, 0);
 
-            const endAt = endDate.getTime();
-            const purgeAt = endAt + GRACE_MINUTES_AFTER_END * 60000;
             return { endAt, purgeAt };
         }
 
@@ -719,7 +745,7 @@
             const beforeLen = rides.length;
             rides = rides.filter(r => !isPurgeTimeReached(r));
 
-            renderRides();
+            renderRides(false);
 
             if (rides.length !== beforeLen) {
                 fetchRidesFromServer(false);
@@ -751,11 +777,12 @@
 
         async function fetchRidesFromServer(showLoader = false) {
             if (isSyncing) return;
-            if (!API_ENDPOINT || API_ENDPOINT.includes('COLLEZ_VOTRE_URL')) {
+            if (!API_ENDPOINT || API_ENDPOINT.includes('COLLEZ_VOTRE')) {
                 document.getElementById('ridesFeedContainer').innerHTML = `
                     <div class="kech-card p-5 text-center">
-                        <div class="spinner-border text-danger mb-2" role="status"></div>
-                        <p class="small text-muted mb-0">En attente de connexion au serveur...</p>
+                        <i class="fa-solid fa-database fa-2x text-warning mb-2"></i>
+                        <p class="fw-bold mb-1">URL de base de données non configurée</p>
+                        <small class="text-muted">Collez l'URL de votre Web App Apps Script dans <code>API_ENDPOINT</code>.</small>
                     </div>
                 `;
                 return;
@@ -764,6 +791,7 @@
             isSyncing = true;
             const container = document.getElementById('ridesFeedContainer');
             if (showLoader) {
+                lastRenderSignature = '';
                 container.innerHTML = `
                     <div class="kech-card p-5 text-center">
                         <div class="spinner-border text-danger mb-2" role="status"></div>
@@ -780,7 +808,7 @@
                         .map(r => {
                             const fromP = normalizeTimeParts(r.timeFrom, 0, 0);
                             const toP = normalizeTimeParts(r.timeTo, 23, 59);
-                            return {
+                            const cleanRide = {
                                 ...r,
                                 id: String(r.id || '').trim(),
                                 rideDate: normalizeDateStr(r.rideDate),
@@ -789,9 +817,15 @@
                                 price: Number(r.price) || 0,
                                 createdAt: Number(r.createdAt) || Date.now()
                             };
+                            const timings = computeRideTimings(cleanRide);
+                            cleanRide.endAt = timings.endAt;
+                            cleanRide.purgeAt = timings.purgeAt;
+                            return cleanRide;
                         })
                         .filter(r => r.id && !isPurgeTimeReached(r));
-                    renderRides();
+                    renderRides(false);
+                } else {
+                    console.warn('Réponse serveur inattendue:', data);
                 }
             } catch (err) {
                 if (showLoader) {
@@ -825,13 +859,13 @@
 
             const now = new Date();
             const plus30 = new Date(now.getTime() + 30 * 60000);
-            const formatTime = (date) => {
-                const h = String(date.getHours()).padStart(2, '0');
-                const m = String(date.getMinutes()).padStart(2, '0');
+            const formatUtcTime = (date) => {
+                const h = String(date.getUTCHours()).padStart(2, '0');
+                const m = String(date.getUTCMinutes()).padStart(2, '0');
                 return `${h}:${m}`;
             };
-            document.getElementById('timeFrom').value = formatTime(now);
-            document.getElementById('timeTo').value = formatTime(plus30);
+            document.getElementById('timeFrom').value = formatUtcTime(now);
+            document.getElementById('timeTo').value = formatUtcTime(plus30);
         }
 
         function formatMoroccanWhatsAppNumber(rawPhone) {
@@ -907,7 +941,7 @@
                 setDefaultDateAndTimes();
                 Swal.fire({
                     toast: true, position: 'top-end', icon: 'info',
-                    title: 'Date réglée sur aujourd\'hui (+30 min)',
+                    title: 'Heure GMT réglée sur maintenant (+30 min)',
                     showConfirmButton: false, timer: 1800
                 });
             });
@@ -930,8 +964,8 @@
             });
 
             document.getElementById('rideRequestForm').addEventListener('submit', handleFormSubmit);
-            document.getElementById('searchFilterInput').addEventListener('input', renderRides);
-            document.getElementById('vehicleFilterSelect').addEventListener('change', renderRides);
+            document.getElementById('searchFilterInput').addEventListener('input', () => renderRides(true));
+            document.getElementById('vehicleFilterSelect').addEventListener('change', () => renderRides(true));
             document.getElementById('refreshFeedBtn').addEventListener('click', () => fetchRidesFromServer(true));
         }
 
@@ -957,13 +991,17 @@
             const notes = document.getElementById('rideNotes').value.trim();
 
             if (pickupSelect.value === 'AUTRE' && !pickup) {
-                Swal.fire({ icon: 'warning', title: 'Lieu de départ manquant', text: '3afak kteb smiyat l-blassa (point de départ).', confirmButtonColor: '#c84b31' })
+                Swal.fire({ icon: 'warning', title: 'Lieu de départ manquant', text: '3afak kteb smiyat l-blassa (point de départ).', 
+
+confirmButtonColor: '#c84b31' })
                     .then(() => pickupCustomInput.focus());
                 return;
             }
 
             if (dropoffSelect.value === 'AUTRE' && !dropoff) {
-                Swal.fire({ icon: 'warning', title: 'Destination manquante', text: '3afak kteb smiyat l-blassa (destination).', confirmButtonColor: '#c84b31' })
+                Swal.fire({ icon: 'warning', title: 'Destination manquante', text: '3afak kteb smiyat l-blassa (destination).', confirmButtonColor: 
+
+'#c84b31' })
                     .then(() => dropoffCustomInput.focus());
                 return;
             }
@@ -1011,7 +1049,16 @@
 
                 saveOwnedRide(rideId, pinCode);
                 rides.unshift(newRide);
-                renderRides();
+
+                const vehicleFilterEl = document.getElementById('vehicleFilterSelect');
+                const searchFilterEl = document.getElementById('searchFilterInput');
+                if (vehicleFilterEl.value !== 'ALL' && vehicleFilterEl.value !== vehicle) {
+                    vehicleFilterEl.value = 'ALL';
+                }
+                if (searchFilterEl.value.trim() !== '') {
+                    searchFilterEl.value = '';
+                }
+                renderRides(true);
 
                 pickupSelect.value = '';
                 pickupCustomInput.value = '';
@@ -1028,11 +1075,19 @@
                     icon: 'success',
                     title: 'Talab dialk t-ncher ! 🎉',
                     html: `
-                        <p class="mb-2">Votre trajet <b>${escapeHTML(pickup)}</b> <i class="fa-solid fa-arrow-right mx-1"></i> <b>${escapeHTML(dropoff)}</b> à <b>${price} DH</b> est en ligne.</p>
+                        <p class="mb-2">Votre trajet <b>${escapeHTML(pickup)}</b> <i class="fa-solid fa-arrow-right mx-1"></i> <b>${escapeHTML
+
+(dropoff)}</b> à <b>${price} DH</b> est en ligne.</p>
                         <div class="alert alert-light border small mb-0 text-start">
-                            <div class="mb-1"><i class="fa-solid fa-calendar-day text-primary me-1"></i> Date : <strong>${escapeHTML(formatDisplayDate(rideDate))}</strong></div>
-                            <div class="mb-1"><i class="fa-solid fa-key text-warning me-1"></i> Code secret de clôture : <strong class="text-dark">${pinCode}</strong></div>
-                            <div><i class="fa-regular fa-clock text-danger me-1"></i> Après <strong>${escapeHTML(timeTo)}</strong> : fond rouge + boutons désactivés, puis suppression auto après <strong>30 min</strong>.</div>
+                            <div class="mb-1"><i class="fa-solid fa-calendar-day text-primary me-1"></i> Date : <strong>${escapeHTML
+
+(formatDisplayDate(rideDate))}</strong></div>
+                            <div class="mb-1"><i class="fa-solid fa-key text-warning me-1"></i> Code secret de clôture : <strong class="text-dark">
+
+${pinCode}</strong></div>
+                            <div><i class="fa-regular fa-clock text-danger me-1"></i> Après <strong>${escapeHTML(timeTo)} GMT</strong> : fond rouge 
+
++ boutons désactivés. Suppression auto le lendemain à <strong>00:00 GMT</strong>.</div>
                         </div>
                     `,
                     confirmButtonText: 'Voir les offres en direct',
@@ -1052,7 +1107,7 @@
             }
         }
 
-        function renderRides() {
+        function renderRides(forceRender = false) {
             const container = document.getElementById('ridesFeedContainer');
             const searchQuery = document.getElementById('searchFilterInput').value.trim().toLowerCase();
             const vehicleFilter = document.getElementById('vehicleFilterSelect').value;
@@ -1075,6 +1130,29 @@
             document.getElementById('filteredCountText').textContent =
                 `${filtered.length} demande${filtered.length > 1 ? 's' : ''}`;
 
+            const nextSignature = JSON.stringify({
+                q: searchQuery,
+                v: vehicleFilter,
+                items: filtered.map(r => ({
+                    id: r.id,
+                    price: r.price,
+                    pickup: r.pickup,
+                    dropoff: r.dropoff,
+                    rideDate: r.rideDate,
+                    timeFrom: r.timeFrom,
+                    timeTo: r.timeTo,
+                    vehicle: r.vehicle,
+                    notes: r.notes || '',
+                    isOwner: Object.prototype.hasOwnProperty.call(myOwnedRides, r.id),
+                    timeOver: isTimeEnded(r)
+                }))
+            });
+
+            if (!forceRender && nextSignature === lastRenderSignature) {
+                return;
+            }
+            lastRenderSignature = nextSignature;
+
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="kech-card p-5 text-center">
@@ -1089,16 +1167,18 @@
             container.innerHTML = filtered.map(ride => {
                 const isOwner = Object.prototype.hasOwnProperty.call(myOwnedRides, ride.id);
                 const timeOver = isTimeEnded(ride);
-                const { purgeAt } = computeRideTimings(ride);
-                const minsBeforePurge = Math.max(1, Math.ceil((purgeAt - Date.now()) / 60000));
 
                 const waNumber = formatMoroccanWhatsAppNumber(ride.phone);
-                const defaultMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" le ${formatDisplayDate(ride.rideDate)} bin ${ride.timeFrom} o ${ride.timeTo} b ${ride.price} DH (${ride.vehicle}). Wach mtaf9?`;
+                const defaultMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" 
+
+le ${formatDisplayDate(ride.rideDate)} bin ${ride.timeFrom} o ${ride.timeTo} GMT b ${ride.price} DH (${ride.vehicle}). Wach mtaf9?`;
                 const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(defaultMessage)}`;
 
                 const closeButtonHtml = isOwner
                     ? `
-                        <button type="button" class="btn btn-outline-danger rounded-4 px-3 fw-bold" onclick="closeMyRide('${ride.id}')" title="Clôturer ma demande">
+                        <button type="button" class="btn btn-outline-danger rounded-4 px-3 fw-bold" onclick="closeMyRide('${ride.id}')" 
+
+title="Clôturer ma demande">
                             <i class="fa-solid fa-check-double me-1"></i>
                             <span class="d-none d-sm-inline">Clôturer</span>
                         </button>
@@ -1106,8 +1186,12 @@
                     : '';
 
                 const waBtnAttrs = timeOver
-                    ? `href="javascript:void(0)" tabindex="-1" aria-disabled="true" class="btn btn-whatsapp btn-disabled-locked flex-grow-1 d-flex align-items-center justify-content-center gap-2"`
-                    : `href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp flex-grow-1 d-flex align-items-center justify-content-center gap-2"`;
+                    ? `href="javascript:void(0)" tabindex="-1" aria-disabled="true" class="btn btn-whatsapp btn-disabled-locked flex-grow-1 d-flex 
+
+align-items-center justify-content-center gap-2"`
+                    : `href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp flex-grow-1 d-flex align-items-center 
+
+justify-content-center gap-2"`;
 
                 const counterBtnAttrs = timeOver
                     ? `disabled class="btn btn-counter btn-disabled-locked d-flex align-items-center justify-content-center gap-1"`
@@ -1123,7 +1207,9 @@
                                         <i class="fa-solid ${getVehicleIcon(ride.vehicle)} me-1"></i>${escapeHTML(ride.vehicle)}
                                     </span>
                                     ${isOwner ? `<span class="owner-badge"><i class="fa-solid fa-user-check me-1"></i>Ma demande</span>` : ''}
-                                    ${timeOver ? `<span class="badge bg-danger rounded-pill"><i class="fa-solid fa-ban me-1"></i>Temps dépassé</span>` : ''}
+                                    ${timeOver ? `<span class="expired-status-badge"><i class="fa-solid fa-ban"></i>Le temps demandé est 
+
+terminé</span>` : ''}
                                 </div>
                                 <small class="text-muted d-block mt-1">
                                     <i class="fa-regular fa-clock me-1"></i>${getTimeAgo(ride.createdAt)}
@@ -1139,7 +1225,9 @@
                         ${timeOver ? `
                             <div class="expired-alert-banner">
                                 <i class="fa-solid fa-circle-exclamation me-1"></i>
-                                L'heure de fin (${escapeHTML(ride.timeTo)}) est dépassée : les boutons sont désactivés. Suppression automatique dans ~${minsBeforePurge} min.
+                                Le temps demandé est terminé (${escapeHTML(ride.timeTo)} GMT) : les boutons sont désactivés. Suppression automatique 
+
+le jour suivant à 00:00 GMT.
                             </div>
                         ` : ''}
 
@@ -1164,7 +1252,7 @@
                                 </div>
                                 <div class="time-window-pill">
                                     <i class="fa-solid fa-hourglass-half"></i>
-                                    <span>Bin <strong>${escapeHTML(ride.timeFrom)}</strong> o <strong>${escapeHTML(ride.timeTo)}</strong></span>
+                                    <span>Bin <strong>${escapeHTML(ride.timeFrom)}</strong> o <strong>${escapeHTML(ride.timeTo)}</strong> GMT</span>
                                 </div>
                             </div>
 
@@ -1205,7 +1293,9 @@
                         Prix initial du passager : <span class="badge bg-success">${ride.price} DH</span>
                     </p>
                     <label for="swalCounterPrice" class="form-label fw-bold small">Votre proposition en DH :</label>
-                    <input type="number" id="swalCounterPrice" class="form-control text-center fw-bold fs-4" value="${ride.price + 5}" min="5" max="3000">
+                    <input type="number" id="swalCounterPrice" class="form-control text-center fw-bold fs-4" value="${ride.price + 5}" min="5" 
+
+max="3000">
                 `,
                 icon: 'info', showCancelButton: true,
                 confirmButtonColor: '#25D366', cancelButtonColor: '#6c757d',
@@ -1223,7 +1313,11 @@
                 if (result.isConfirmed) {
                     const counterPrice = result.value;
                     const waNumber = formatMoroccanWhatsAppNumber(ride.phone);
-                    const negoMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" le ${formatDisplayDate(ride.rideDate)} (bin ${ride.timeFrom} o ${ride.timeTo}). N9der ndik b ${counterPrice} DH f blaset ${ride.price} DH. Wach mtaf9?`;
+                    const negoMessage = `Salam ${ride.name}, ana chauffeur f Marrakech Go. Chft talab dialk men "${ride.pickup}" l "${ride.dropoff}" 
+
+le ${formatDisplayDate(ride.rideDate)} (bin ${ride.timeFrom} o ${ride.timeTo} GMT). N9der ndik b ${counterPrice} DH f blaset ${ride.price} DH. Wach 
+
+mtaf9?`;
                     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(negoMessage)}`, '_blank', 'noopener,noreferrer');
                 }
             });
@@ -1253,7 +1347,7 @@
 
                         removeOwnedRide(rideId);
                         rides = rides.filter(r => r.id !== rideId);
-                        renderRides();
+                        renderRides(true);
 
                         Swal.fire({
                             toast: true, position: 'top-end', icon: 'success',
