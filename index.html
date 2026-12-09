@@ -631,7 +631,7 @@ step="1" required>
     <footer class="app-footer">
         <div class="footer-credit">
             <i class="fa-solid fa-code me-1 text-warning"></i>
-            Marrakech Go &copy; 2026 — Développé avec passion par <span class="footer-author">M.Seddik Elidrissi</span>
+            Marrakech Go &copy; 2026 — Créé par : <span class="footer-author">M.Seddik Elidrissi</span>
         </div>
     </footer>
 
@@ -652,6 +652,7 @@ step="1" required>
             setDefaultDateAndTimes();
             setupEventListeners();
             fetchRidesFromServer(true);
+            showWelcomeModal();
 
             setInterval(() => {
                 if (!document.hidden) fetchRidesFromServer(false);
@@ -661,6 +662,31 @@ step="1" required>
                 syncRideStatesByTime();
             }, 15000);
         });
+
+        function showWelcomeModal() {
+            Swal.fire({
+                title: 'Mar7ba bik f Marrakech Go ! 🚕',
+                html: `
+                    <div class="text-start small">
+                        <p class="mb-2">
+                            <strong>Marrakech Go</strong> hiya plateforme de transport urbain à Marrakech : proposez votre prix, publiez votre 
+
+trajet, et négociez directement avec le chauffeur sur <strong>WhatsApp</strong>.
+                        </p>
+                        <p class="mb-3 fw-bold text-success">
+                            <i class="fa-solid fa-road me-1"></i> Bon voyage et bonne route à tous nos visiteurs !
+                        </p>
+                        <div class="border-top pt-2 text-center text-muted" style="font-size: 0.78rem;">
+                            Créé par : <strong class="text-dark">M.Seddik Elidrissi</strong>
+                        </div>
+                    </div>
+                `,
+                icon: 'info',
+                confirmButtonText: 'Bismillah, commencer',
+                confirmButtonColor: '#c84b31',
+                allowOutsideClick: true
+            });
+        }
 
         function formatUtcDateParts(y, mZeroIndexed, d) {
             const year = String(y).padStart(4, '0');
