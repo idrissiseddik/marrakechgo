@@ -163,6 +163,34 @@ rel="stylesheet">
             background-color: #f4efe8; color: var(--kech-ochre); font-weight: 700;
         }
 
+        .zone-trigger-btn {
+            border-radius: 14px;
+            border: 1.5px solid #e2ddd5;
+            background: #fcfbf9;
+            padding: 10px 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--kech-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .zone-trigger-btn:hover {
+            border-color: var(--kech-ochre);
+            background: var(--kech-ochre-soft);
+        }
+
+        .zone-trigger-btn.has-filter {
+            border-color: var(--kech-ochre);
+            background: var(--kech-ochre-soft);
+            color: var(--kech-ochre-dark);
+        }
+
         .vehicle-grid {
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
         }
@@ -331,6 +359,188 @@ rel="stylesheet">
             border-color: #9ca3af !important;
             color: #ffffff !important;
             box-shadow: none !important;
+        }
+
+        /* Fullscreen Quartiers Modal Styling */
+        .zone-modal-content {
+            background: var(--kech-sand);
+            background-image: radial-gradient(#e6dfd5 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: none;
+        }
+
+        .zone-modal-header {
+            background: linear-gradient(135deg, var(--kech-ochre) 0%, #b53d24 100%);
+            color: #ffffff;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 6px 20px rgba(200, 75, 49, 0.25);
+        }
+
+        .zone-search-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 14px 16px;
+            box-shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
+            border: 1px solid rgba(31, 36, 33, 0.06);
+        }
+
+        .direction-toggle-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .dir-pill-btn {
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            border: 1.5px solid #e2ddd5;
+            background: #fcfbf9;
+            color: var(--kech-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .dir-pill-btn.active-dir-all {
+            background: var(--kech-dark);
+            border-color: var(--kech-dark);
+            color: #ffffff;
+        }
+
+        .dir-pill-btn.active-dir-pickup {
+            background: var(--kech-ochre);
+            border-color: var(--kech-ochre);
+            color: #ffffff;
+        }
+
+        .dir-pill-btn.active-dir-dropoff {
+            background: var(--kech-emerald);
+            border-color: var(--kech-emerald);
+            color: #ffffff;
+        }
+
+        .zone-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 576px) {
+            .zone-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 992px) {
+            .zone-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .zone-tile-btn {
+            background: #ffffff;
+            border: 2px solid #e8e2d8;
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 16px rgba(31, 36, 33, 0.04);
+        }
+
+        .zone-tile-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--kech-ochre);
+            background: var(--kech-ochre-soft);
+        }
+
+        .zone-tile-btn.active-zone {
+            border-color: var(--kech-ochre);
+            background: linear-gradient(135deg, var(--kech-ochre) 0%, var(--kech-ochre-dark) 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(200, 75, 49, 0.28);
+        }
+
+        .zone-tile-btn.active-zone .zone-tile-sub {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .zone-tile-name {
+            font-weight: 800;
+            font-size: 0.94rem;
+            line-height: 1.25;
+        }
+
+        .zone-tile-sub {
+            font-size: 0.72rem;
+            color: var(--kech-muted);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 3px;
+        }
+
+        .sub-tag-dep {
+            color: var(--kech-ochre-dark);
+            background: var(--kech-ochre-soft);
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+
+        .sub-tag-dest {
+            color: var(--kech-emerald);
+            background: var(--kech-emerald-soft);
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+
+        .zone-tile-btn.active-zone .sub-tag-dep,
+        .zone-tile-btn.active-zone .sub-tag-dest {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .zone-count-pill {
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .zone-count-pill.has-rides {
+            background: var(--kech-emerald-soft);
+            color: var(--kech-emerald);
+            border: 1px solid rgba(27, 107, 82, 0.25);
+        }
+
+        .zone-count-pill.no-rides {
+            background: #f1f3f2;
+            color: #7b857f;
+            border: 1px solid #e2e6e4;
+        }
+
+        .zone-tile-btn.active-zone .zone-count-pill {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .zone-modal-footer {
+            background: rgba(31, 36, 33, 0.96);
+            color: #f3f4f6;
+            border-top: 2px solid var(--kech-ochre);
         }
 
         .app-footer {
@@ -604,12 +814,17 @@ step="1" required>
 
                     <div class="row g-2">
                         <div class="col-12 col-sm-7">
-                            <div class="input-group">
-                                <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
-                                <input type="text" class="form-control border-start-0 ps-0" id="searchFilterInput" placeholder="Filtrer par quartier 
+                            <button type="button" class="zone-trigger-btn" id="openZoneModalBtn" data-bs-toggle="modal" data-bs-
 
-(Guéliz, M'hamid...)">
-                            </div>
+target="#zoneFilterModal">
+                                <span class="d-flex align-items-center gap-2 text-truncate">
+                                    <i class="fa-solid fa-map-location-dot text-danger"></i>
+                                    <span id="selectedZoneBtnLabel" class="text-truncate">Filtrer par quartier...</span>
+                                </span>
+                                <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle">
+                                    <i class="fa-solid fa-expand me-1"></i>Quartiers
+                                </span>
+                            </button>
                         </div>
                         <div class="col-12 col-sm-5">
                             <select class="form-select" id="vehicleFilterSelect">
@@ -621,12 +836,103 @@ step="1" required>
                             </select>
                         </div>
                     </div>
+
+                    <div id="activeZoneChipRow" class="mt-2 d-none d-flex align-items-center justify-content-between bg-light border rounded-3 px-3 
+
+py-2">
+                        <small class="fw-bold text-dark">
+                            <i class="fa-solid fa-filter text-danger me-1"></i>
+                            Filtre actif : <span id="activeZoneChipText" class="text-danger"></span>
+                        </small>
+                        <button type="button" class="btn btn-sm btn-link text-danger fw-bold p-0 text-decoration-none" id="clearZoneFilterBtn">
+                            <i class="fa-solid fa-xmark me-1"></i>Réinitialiser
+                        </button>
+                    </div>
                 </div>
 
                 <div id="ridesFeedContainer" class="d-flex flex-column gap-3"></div>
             </div>
         </div>
     </main>
+
+    <!-- Fullscreen Quartiers Filter Modal -->
+    <div class="modal fade" id="zoneFilterModal" tabindex="-1" aria-labelledby="zoneFilterModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen m-0">
+            <div class="modal-content zone-modal-content d-flex flex-column">
+                <div class="modal-header zone-modal-header px-3 px-sm-4 py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="brand-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" id="zoneFilterModalLabel">Choisir un quartier à Marrakech</h5>
+                            <small class="opacity-90">Distinction claire entre Départ (Min) et Destination (Ila)</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+
+                <div class="modal-body flex-grow-1 overflow-auto px-3 px-sm-4 py-3">
+                    <div class="container" style="max-width: 980px;">
+                        <div class="zone-search-box mb-3">
+                            <label for="modalZoneSearchInput" class="form-label-kech mb-2">
+                                <span><i class="fa-solid fa-magnifying-glass text-danger me-1"></i> Recherche manuelle d'un quartier ou lieu</span>
+                                <span class="darija-tag">9lleb b smiya</span>
+                            </label>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text bg-white border-end-0">
+                                    <i class="fa-solid fa-location-crosshairs text-danger"></i>
+                                </span>
+                                <input type="text" class="form-control border-start-0 border-end-0" id="modalZoneSearchInput" placeholder="Tapez un 
+
+quartier (Guéliz, M'hamid, Targa, Gare, Tamansourt...)">
+                                <button class="btn btn-outline-secondary bg-white border-start-0" type="button" id="clearModalZoneSearchBtn" 
+
+title="Effacer la recherche" style="border-radius: 0 14px 14px 0; border-color: #e2ddd5;">
+                                    <i class="fa-solid fa-eraser"></i>
+                                </button>
+                            </div>
+
+                            <div class="small fw-bold text-muted mb-2">Type de correspondance au clic :</div>
+                            <div class="direction-toggle-group" role="group" aria-label="Type de filtre quartier">
+                                <button type="button" class="dir-pill-btn active-dir-all" id="dirAllBtn" onclick="setZoneDirectionMode('ALL')">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                    <span>Départ ou Dest.</span>
+                                </button>
+                                <button type="button" class="dir-pill-btn" id="dirPickupBtn" onclick="setZoneDirectionMode('PICKUP')">
+                                    <i class="fa-solid fa-circle-dot"></i>
+                                    <span>Départ (Min)</span>
+                                </button>
+                                <button type="button" class="dir-pill-btn" id="dirDropoffBtn" onclick="setZoneDirectionMode('DROPOFF')">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>Destination (Ila)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <div class="small fw-bold text-muted" id="modalZoneSummaryText">
+                                Chargement des quartiers...
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold px-3" id="selectAllZonesBtn">
+                                <i class="fa-solid fa-globe me-1"></i>Tous les quartiers
+                            </button>
+                        </div>
+
+                        <div id="zoneButtonsGrid" class="zone-grid"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer zone-modal-footer justify-content-between px-3 px-sm-4 py-2">
+                    <small class="fw-semibold">
+                        <i class="fa-solid fa-code me-1 text-warning"></i>
+                        Marrakech Go — Créé par : <span class="footer-author">M.Seddik Elidrissi</span>
+                    </small>
+                    <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3 text-dark" data-bs-dismiss="modal">
+                        Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <footer class="app-footer">
         <div class="footer-credit">
@@ -642,15 +948,38 @@ step="1" required>
         const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzADB3hjpmJgm-A370hXgh3r3ltwq-Dd3vYtwxYzXqYT5HeTfw7mk9dBMa_1dshgrcUmA/exec';
         const MY_RIDES_STORAGE_KEY = 'marrakech_go_my_rides_v1';
 
+        const MARRAKECH_ZONES = [
+            "Guéliz (Plaza / Carré Eden)",
+            "Jamaa El Fna / Médina",
+            "Gare ONCF Marrakech",
+            "Aéroport Marrakech-Ménara",
+            "Hivernage",
+            "M'hamid",
+            "Sidi Youssef Ben Ali (SYBA)",
+            "Daoudiate",
+            "Massira 1 / 2 / 3",
+            "Targa",
+            "Palmeraie",
+            "Bab Doukkala",
+            "Sidi Ghanem",
+            "Izdihar / Semlalia",
+            "Menara Mall",
+            "Tamansourt"
+        ];
+
         let rides = [];
         let myOwnedRides = {};
         let isSyncing = false;
         let lastRenderSignature = '';
+        let selectedZoneFilter = ''; // '' = Tous, 'AUTRES_LIEUX' = hors liste, sinon nom exact du quartier
+        let zoneDirectionMode = 'ALL'; // 'ALL' | 'PICKUP' | 'DROPOFF'
 
         document.addEventListener('DOMContentLoaded', () => {
             loadOwnedRides();
             setDefaultDateAndTimes();
             setupEventListeners();
+            updateDirectionButtonsUI();
+            renderZoneModalButtons();
             fetchRidesFromServer(true);
             showWelcomeModal();
 
@@ -777,6 +1106,7 @@ step="1" required>
             rides = rides.filter(r => !isPurgeTimeReached(r));
 
             renderRides(false);
+            renderZoneModalButtons();
 
             if (rides.length !== beforeLen) {
                 fetchRidesFromServer(false);
@@ -855,6 +1185,7 @@ step="1" required>
                         })
                         .filter(r => r.id && !isPurgeTimeReached(r));
                     renderRides(false);
+                    renderZoneModalButtons();
                 } else {
                     console.warn('Réponse serveur inattendue:', data);
                 }
@@ -995,9 +1326,207 @@ step="1" required>
             });
 
             document.getElementById('rideRequestForm').addEventListener('submit', handleFormSubmit);
-            document.getElementById('searchFilterInput').addEventListener('input', () => renderRides(true));
             document.getElementById('vehicleFilterSelect').addEventListener('change', () => renderRides(true));
             document.getElementById('refreshFeedBtn').addEventListener('click', () => fetchRidesFromServer(true));
+
+            const modalSearchInput = document.getElementById('modalZoneSearchInput');
+            modalSearchInput.addEventListener('input', () => renderZoneModalButtons());
+
+            document.getElementById('clearModalZoneSearchBtn').addEventListener('click', () => {
+                modalSearchInput.value = '';
+                renderZoneModalButtons();
+                modalSearchInput.focus();
+            });
+
+            document.getElementById('selectAllZonesBtn').addEventListener('click', () => {
+                applyZoneSelection('');
+            });
+
+            document.getElementById('clearZoneFilterBtn').addEventListener('click', () => {
+                applyZoneSelection('');
+            });
+
+            const zoneModalEl = document.getElementById('zoneFilterModal');
+            zoneModalEl.addEventListener('shown.bs.modal', () => {
+                renderZoneModalButtons();
+                modalSearchInput.focus();
+            });
+        }
+
+        function setZoneDirectionMode(mode) {
+            zoneDirectionMode = mode;
+            updateDirectionButtonsUI();
+            renderZoneModalButtons();
+            if (selectedZoneFilter) {
+                updateZoneFilterUI();
+                renderRides(true);
+            }
+        }
+
+        function updateDirectionButtonsUI() {
+            const allBtn = document.getElementById('dirAllBtn');
+            const pickupBtn = document.getElementById('dirPickupBtn');
+            const dropoffBtn = document.getElementById('dirDropoffBtn');
+
+            allBtn.classList.remove('active-dir-all');
+            pickupBtn.classList.remove('active-dir-pickup');
+            dropoffBtn.classList.remove('active-dir-dropoff');
+
+            if (zoneDirectionMode === 'PICKUP') {
+                pickupBtn.classList.add('active-dir-pickup');
+            } else if (zoneDirectionMode === 'DROPOFF') {
+                dropoffBtn.classList.add('active-dir-dropoff');
+            } else {
+                allBtn.classList.add('active-dir-all');
+            }
+        }
+
+        function getZoneBreakdownCounts(zoneName, visibleRides) {
+            const zLower = zoneName.toLowerCase();
+            const pickupCount = visibleRides.filter(r => r.pickup.toLowerCase().includes(zLower)).length;
+            const dropoffCount = visibleRides.filter(r => r.dropoff.toLowerCase().includes(zLower)).length;
+            const totalCount = visibleRides.filter(r =>
+                r.pickup.toLowerCase().includes(zLower) ||
+                r.dropoff.toLowerCase().includes(zLower)
+            ).length;
+            return { pickupCount, dropoffCount, totalCount };
+        }
+
+        function getOtherPlacesBreakdownCounts(visibleRides) {
+            const isKnownPickup = (r) => MARRAKECH_ZONES.some(z => r.pickup.toLowerCase().includes(z.toLowerCase()));
+            const isKnownDropoff = (r) => MARRAKECH_ZONES.some(z => r.dropoff.toLowerCase().includes(z.toLowerCase()));
+
+            const pickupCount = visibleRides.filter(r => !isKnownPickup(r) && r.pickup.trim().length > 0).length;
+            const dropoffCount = visibleRides.filter(r => !isKnownDropoff(r) && r.dropoff.trim().length > 0).length;
+            const totalCount = visibleRides.filter(r => !isKnownPickup(r) || !isKnownDropoff(r)).length;
+            return { pickupCount, dropoffCount, totalCount };
+        }
+
+        function renderZoneModalButtons() {
+            const gridEl = document.getElementById('zoneButtonsGrid');
+            const summaryEl = document.getElementById('modalZoneSummaryText');
+            const query = (document.getElementById('modalZoneSearchInput')?.value || '').trim().toLowerCase();
+
+            const visibleRides = rides.filter(r => !isPurgeTimeReached(r));
+
+            const zoneItems = MARRAKECH_ZONES.map(zoneName => {
+                const counts = getZoneBreakdownCounts(zoneName, visibleRides);
+                return {
+                    id: zoneName,
+                    label: zoneName,
+                    ...counts
+                };
+            });
+
+            const otherCounts = getOtherPlacesBreakdownCounts(visibleRides);
+            zoneItems.push({
+                id: 'AUTRES_LIEUX',
+                label: 'Autres lieux saisis',
+                ...otherCounts
+            });
+
+            const filteredItems = query
+                ? zoneItems.filter(item => item.label.toLowerCase().includes(query))
+                : zoneItems;
+
+            const modeLabel = zoneDirectionMode === 'PICKUP'
+                ? 'Départ (Min)'
+                : zoneDirectionMode === 'DROPOFF'
+                    ? 'Destination (Ila)'
+                    : 'Départ ou Destination';
+
+            summaryEl.innerHTML = `<i class="fa-solid fa-layer-group text-danger me-1"></i> ${filteredItems.length} zone${filteredItems.length > 1 ? 
+
+'s' : ''} • Mode : <strong class="text-dark">${modeLabel}</strong>`;
+
+            if (filteredItems.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="kech-card p-4 text-center" style="grid-column: 1 / -1;">
+                        <i class="fa-solid fa-map-pin fa-2x text-muted mb-2"></i>
+                        <p class="fw-bold mb-1">Aucun quartier trouvé pour "${escapeHTML(query)}"</p>
+                        <button type="button" class="btn btn-sm btn-danger rounded-pill mt-2 px-3 fw-bold" onclick="applyZoneSelection
+
+('${escapeHTML(query)}')">
+                            <i class="fa-solid fa-magnifying-glass me-1"></i>Filtrer directement avec "${escapeHTML(query)}"
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            gridEl.innerHTML = filteredItems.map(item => {
+                const isSelected = selectedZoneFilter && selectedZoneFilter.toLowerCase() === item.id.toLowerCase();
+                const activeCount = zoneDirectionMode === 'PICKUP'
+                    ? item.pickupCount
+                    : zoneDirectionMode === 'DROPOFF'
+                        ? item.dropoffCount
+                        : item.totalCount;
+
+                const pillClass = activeCount > 0 ? 'has-rides' : 'no-rides';
+                const iconClass = item.id === 'AUTRES_LIEUX' ? 'fa-location-arrow' : 'fa-map-pin';
+
+                return `
+                    <button type="button" class="zone-tile-btn ${isSelected ? 'active-zone' : ''}" onclick="applyZoneSelection('${escapeHTML
+
+(item.id.replace(/'/g, "\\'"))}')">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <i class="fa-solid ${iconClass} ${isSelected ? 'text-white' : 'text-danger'} fs-5"></i>
+                            <div class="min-w-0">
+                                <div class="zone-tile-name text-truncate">${escapeHTML(item.label)}</div>
+                                <div class="zone-tile-sub">
+                                    <span class="sub-tag-dep"><i class="fa-solid fa-circle-dot me-1"></i>Départ: ${item.pickupCount}</span>
+                                    <span class="sub-tag-dest"><i class="fa-solid fa-location-dot me-1"></i>Dest: ${item.dropoffCount}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="zone-count-pill ${pillClass}">
+                            <i class="fa-solid fa-taxi"></i>
+                            <span>${activeCount}</span>
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function applyZoneSelection(zoneVal) {
+            selectedZoneFilter = zoneVal || '';
+            updateZoneFilterUI();
+            renderRides(true);
+            renderZoneModalButtons();
+
+            const modalEl = document.getElementById('zoneFilterModal');
+            const modalInstance = bootstrap.Modal.getInstance(modalEl);
+            if (modalInstance) {
+                modalInstance.hide();
+            }
+        }
+
+        function updateZoneFilterUI() {
+            const btnEl = document.getElementById('openZoneModalBtn');
+            const labelEl = document.getElementById('selectedZoneBtnLabel');
+            const chipRowEl = document.getElementById('activeZoneChipRow');
+            const chipTextEl = document.getElementById('activeZoneChipText');
+
+            if (!selectedZoneFilter) {
+                btnEl.classList.remove('has-filter');
+                labelEl.textContent = 'Filtrer par quartier...';
+                chipRowEl.classList.add('d-none');
+                chipTextEl.textContent = '';
+            } else {
+                const displayLabel = selectedZoneFilter === 'AUTRES_LIEUX'
+                    ? 'Autres lieux saisis'
+                    : selectedZoneFilter;
+                const dirSuffix = zoneDirectionMode === 'PICKUP'
+                    ? ' (Départ)'
+                    : zoneDirectionMode === 'DROPOFF'
+                        ? ' (Destination)'
+                        : ' (Départ ou Dest.)';
+
+                btnEl.classList.add('has-filter');
+                labelEl.textContent = `${displayLabel}${dirSuffix}`;
+                chipRowEl.classList.remove('d-none');
+                chipTextEl.textContent = `${displayLabel}${dirSuffix}`;
+            }
         }
 
         async function handleFormSubmit(e) {
@@ -1082,14 +1611,15 @@ confirmButtonColor: '#c84b31' })
                 rides.unshift(newRide);
 
                 const vehicleFilterEl = document.getElementById('vehicleFilterSelect');
-                const searchFilterEl = document.getElementById('searchFilterInput');
                 if (vehicleFilterEl.value !== 'ALL' && vehicleFilterEl.value !== vehicle) {
                     vehicleFilterEl.value = 'ALL';
                 }
-                if (searchFilterEl.value.trim() !== '') {
-                    searchFilterEl.value = '';
+                if (selectedZoneFilter) {
+                    selectedZoneFilter = '';
+                    updateZoneFilterUI();
                 }
                 renderRides(true);
+                renderZoneModalButtons();
 
                 pickupSelect.value = '';
                 pickupCustomInput.value = '';
@@ -1138,9 +1668,27 @@ ${pinCode}</strong></div>
             }
         }
 
+        function matchesSelectedZone(ride, zoneFilter) {
+            if (!zoneFilter) return true;
+
+            const isKnownPickup = MARRAKECH_ZONES.some(z => ride.pickup.toLowerCase().includes(z.toLowerCase()));
+            const isKnownDropoff = MARRAKECH_ZONES.some(z => ride.dropoff.toLowerCase().includes(z.toLowerCase()));
+
+            const matchesPickup = zoneFilter === 'AUTRES_LIEUX'
+                ? (!isKnownPickup && ride.pickup.trim().length > 0)
+                : ride.pickup.toLowerCase().includes(zoneFilter.toLowerCase());
+
+            const matchesDropoff = zoneFilter === 'AUTRES_LIEUX'
+                ? (!isKnownDropoff && ride.dropoff.trim().length > 0)
+                : ride.dropoff.toLowerCase().includes(zoneFilter.toLowerCase());
+
+            if (zoneDirectionMode === 'PICKUP') return matchesPickup;
+            if (zoneDirectionMode === 'DROPOFF') return matchesDropoff;
+            return matchesPickup || matchesDropoff;
+        }
+
         function renderRides(forceRender = false) {
             const container = document.getElementById('ridesFeedContainer');
-            const searchQuery = document.getElementById('searchFilterInput').value.trim().toLowerCase();
             const vehicleFilter = document.getElementById('vehicleFilterSelect').value;
 
             const visibleRides = rides.filter(r => !isPurgeTimeReached(r));
@@ -1148,21 +1696,17 @@ ${pinCode}</strong></div>
             document.getElementById('tabDriverCount').textContent = visibleRides.length;
 
             const filtered = visibleRides.filter(ride => {
-                const matchesSearch = !searchQuery ||
-                    ride.pickup.toLowerCase().includes(searchQuery) ||
-                    ride.dropoff.toLowerCase().includes(searchQuery) ||
-                    ride.name.toLowerCase().includes(searchQuery) ||
-                    String(ride.rideDate || '').toLowerCase().includes(searchQuery);
-
+                const matchesZone = matchesSelectedZone(ride, selectedZoneFilter);
                 const matchesVehicle = vehicleFilter === 'ALL' || ride.vehicle === vehicleFilter;
-                return matchesSearch && matchesVehicle;
+                return matchesZone && matchesVehicle;
             });
 
             document.getElementById('filteredCountText').textContent =
                 `${filtered.length} demande${filtered.length > 1 ? 's' : ''}`;
 
             const nextSignature = JSON.stringify({
-                q: searchQuery,
+                z: selectedZoneFilter,
+                dir: zoneDirectionMode,
                 v: vehicleFilter,
                 items: filtered.map(r => ({
                     id: r.id,
@@ -1189,7 +1733,7 @@ ${pinCode}</strong></div>
                     <div class="kech-card p-5 text-center">
                         <i class="fa-solid fa-road-barrier fa-2x text-muted mb-2"></i>
                         <h3 class="h6 fw-bold">Aucune demande active</h3>
-                        <p class="small text-muted mb-0">Soyez le premier à publier une demande de transport à Marrakech.</p>
+                        <p class="small text-muted mb-0">Aucune demande ne correspond à ce filtre pour le moment.</p>
                     </div>
                 `;
                 return;
@@ -1379,6 +1923,7 @@ mtaf9?`;
                         removeOwnedRide(rideId);
                         rides = rides.filter(r => r.id !== rideId);
                         renderRides(true);
+                        renderZoneModalButtons();
 
                         Swal.fire({
                             toast: true, position: 'top-end', icon: 'success',
